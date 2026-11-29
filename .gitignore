@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_presets.cfg
+
+# Imported translations (automatically generated from .po files)
+*.translation
+
+# Mono / C# builds (caso use C#)
+.mono/
+data_*/
+mono_crash.*.json
+
+# System / IDE
+.DS_Store
+Thumbs.db
+EOF
