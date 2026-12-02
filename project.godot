@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Invasores"
 run/main_scene="res://ui/main_menu/main_menu.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]
 
@@ -20,6 +20,8 @@ EventBus="*res://core/event_bus/event_bus.gd"
 GameState="*res://core/game_state/game_state.gd"
 Controls="*res://core/controls/controls.gd"
 SceneManager="*res://core/scene_manager/scene_manager.gd"
+MercuryManager="*res://levels/platformer/mercury/scripts/mercury_manager.gd"
+MusicManager="*res://levels/platformer/mercury/scripts/music_manager.gd"
 
 [display]
 

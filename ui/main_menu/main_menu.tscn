@@ -42,3 +42,10 @@ theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
 theme_override_font_sizes/font_size = 30
 text = "SETAS / A D  mover      ESPAÇO  atirar      M  míssil      R  recarregar      P  pausar"
 horizontal_alignment = 1
+
+[node name="Dev" type="Label" parent="Center/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.35, 1)
+theme_override_font_sizes/font_size = 30
+text = "1  testar a fase de Mercúrio"
+horizontal_alignment = 1
