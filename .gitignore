@@ -7,3 +7,6 @@ export_presets.cfg
 # SO arquivos
 .DS_Store
 Thumbs.db
+
+# Visual Studio
+.vs/
