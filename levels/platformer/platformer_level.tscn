@@ -31,7 +31,4 @@ outline_width = 4.0
 [node name="PlayerPlatformer" parent="." instance=ExtResource("2_hero")]
 position = Vector2(300, 940)
 
-[node name="Camera2D" type="Camera2D" parent="PlayerPlatformer"]
-position_smoothing_enabled = true
-
 [node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

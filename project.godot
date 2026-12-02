@@ -20,6 +20,8 @@ EventBus="*res://core/event_bus/event_bus.gd"
 GameState="*res://core/game_state/game_state.gd"
 Controls="*res://core/controls/controls.gd"
 SceneManager="*res://core/scene_manager/scene_manager.gd"
+Music="*res://core/music/music.gd"
+Settings="*res://core/settings/settings.gd"
 
 [display]
 
@@ -36,6 +38,7 @@ window/stretch/mode="canvas_items"
 2d_physics/layer_3="enemy"
 2d_physics/layer_4="player_projectile"
 2d_physics/layer_5="enemy_projectile"
+2d_physics/layer_6="oneway"
 
 [rendering]
 

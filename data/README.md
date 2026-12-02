@@ -6,9 +6,9 @@ Números do jogo fora do código (era o `consts.py`). Três tipos de **Resource*
 | `enemy_data.gd` | HP, pontos, tamanho do inimigo | `enemies/triangle.tres` |
 | `weapon_data.gd` | pente, recarga, cooldown, projétil | `weapons/ship_cannon.tres`, `ship_missile.tres`, `laser_gun.tres` |
 | `wave_plan.gd` | ondas, formação, velocidade, tiro inimigo | `waves/level_01_waves.tres`, `level_02_waves.tres` |
-| `level_data.gd` | nome e cena de uma fase | `levels/level_01.tres`, `level_02.tres` |
+| `level_data.gd` | nome e cena de uma fase | `levels/level_01.tres` ... `level_03.tres` |
 
-`campaign.gd` lista a ordem das fases.
+`campaign.gd` lista a ordem das fases (= ordem dos planetas na seleção).
 
 ## Mexendo nos números
 Dê duplo clique em um `.tres` e edite no Inspector. Ex.: `max_hp` do triângulo para 2; `capacity` do canhão para 20.

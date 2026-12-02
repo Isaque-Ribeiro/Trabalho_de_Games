@@ -5,6 +5,10 @@
 
 [resource]
 script = ExtResource("1_ld")
-display_name = "Fase 1 - Primeiro Contato"
+display_name = "Fase 1 - Primeiro Contato (Mercúrio)"
 level_type = "shooter"
 scene = ExtResource("2_sc")
+intro_cutscene = &"ativistas"
+arrival_cutscene = &"mercurio"
+reward_ability = &"cannon"
+travel_music = &"activists"

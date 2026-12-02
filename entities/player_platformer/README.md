@@ -6,7 +6,7 @@ atira laser (horizontal) e golpeia com lança. Usa os mesmos componentes da nave
 ```
 PlayerPlatformer (CharacterBody2D)  player_platformer.gd | layer 2 | mask 1 (world)
 ├─ CollisionShape2D          retângulo 50x100 (corpo físico)
-├─ Visual (Node2D)           shape_visual.gd (placeholder de astronauta)
+├─ Visual (Node2D)           pos (0,50) = pés | └─ Sprite (AnimatedSprite2D) player_frames.tres
 ├─ Muzzle (Marker2D)         pos (60, -5)
 ├─ HealthComponent (Node)    max_health = 5
 ├─ Hurtbox (Area2D)          layer 2 | mask 0 | monitoring OFF | Health = ../HealthComponent
@@ -23,3 +23,9 @@ Abra `levels/platformer/platformer_level.tscn` e aperte F6. (Sozinha, a cena nã
 - Armas novas: crie outro `WeaponData` e outro nó `WeaponComponent`.
 - Animações: troque `Visual` por AnimatedSprite2D (ver `components/shape_visual/README.md`).
 - Pulo duplo, dash e coyote time: acrescente em `_physics_process`.
+
+## Movimento (estilo Hollow Knight) e animações
+Pulo de altura variável (solte o botão = pulo baixo), coyote time, buffer de pulo, queda mais pesada que a subida, dash (L/SHIFT, 1 no ar),
+↓+pular desce de plataforma fina, câmera olha à frente e para cima/baixo (segurar ↑/↓ parado). Todos os números são `@export` no Inspector.
+Animações (`player_frames.tres`): idle, wait (parado >6s), run, jump_start, rise, fall, land, dash, hurt, crouch. Squash & stretch no pulo/aterrissagem.
+Dano: `take_hit(dano, x_origem, respawn)`; espinhos usam respawn no último ponto seguro.

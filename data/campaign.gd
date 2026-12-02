@@ -1,11 +1,14 @@
 class_name Campaign
 extends RefCounted
-## A ORDEM das fases. Para adicionar uma fase: crie a cena, crie um
-## LevelData (.tres) apontando para ela e acrescente o caminho aqui.
+## A ORDEM das fases = a ORDEM dos planetas na seleção (Mercúrio, Vênus, Marte).
+## Cada entrada é a fase de nave (Space Invaders) da VIAGEM até aquele planeta.
+## Para adicionar uma fase: crie a cena, crie um LevelData (.tres) apontando
+## para ela e acrescente o caminho aqui.
 
 const LEVELS: Array[String] = [
-	"res://data/levels/level_01.tres",
-	"res://data/levels/level_02.tres",
+	"res://data/levels/level_01.tres",   # Mercúrio
+	"res://data/levels/level_02.tres",   # Vênus
+	"res://data/levels/level_03.tres",   # Marte (provisória: reaproveita o enxame da fase 2)
 ]
 
 

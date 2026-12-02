@@ -32,12 +32,15 @@ static func spawn(scene: PackedScene, tree: SceneTree, world_position: Vector2, 
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
+	body_entered.connect(_on_body_entered)
 
 
 func _physics_process(delta: float) -> void:
 	position += direction * speed * delta
 	# Saiu da tela? Remove (senão objetos se acumulam para sempre).
-	if not get_viewport_rect().grow(150.0).has_point(global_position):
+	# retângulo visível EM COORDENADAS DO MUNDO (a câmera da fase de plataforma rola)
+	var visible_world: Rect2 = get_canvas_transform().affine_inverse() * get_viewport_rect()
+	if not visible_world.grow(150.0).has_point(global_position):
 		queue_free()
 
 
@@ -46,5 +49,12 @@ func _on_area_entered(area: Area2D) -> void:
 		return
 	var hurtbox := area as Hurtbox
 	if hurtbox != null and hurtbox.receive_hit(damage):
+		_spent = true
+		queue_free()
+
+
+## Tiros que têm "world" na máscara (ex.: laser do astronauta) somem ao bater no cenário.
+func _on_body_entered(_body: Node2D) -> void:
+	if not _spent:
 		_spent = true
 		queue_free()

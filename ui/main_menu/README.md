@@ -1,13 +1,16 @@
 # ui/main_menu
-Menu inicial mínimo. Cena principal do projeto (Project Settings > Application > Run > Main Scene).
+Menu inicial do RE:SOURCE. Cena principal do projeto (Project Settings > Application > Run > Main Scene).
+Pensado para 1920x1080 (as posições dos botões são em pixels dessa resolução).
 
 ```
 MainMenu (Control)            Full Rect | main_menu.gd
-└─ Center (CenterContainer)   Full Rect
-   └─ VBox (VBoxContainer)    separation 24
-      ├─ Title (Label)        fonte 150
-      ├─ Start (Label)        fonte 48
-      └─ Help (Label)         fonte 30
+├─ Background (TextureRect)   Full Rect | assets/backgrounds/menu_bg.png (logo + planeta + nave; sem botões)
+├─ Jogar (TextureButton)      assets/ui/btn_jogar.png     -> SceneManager.go_to_level_select()
+├─ Creditos (TextureButton)   assets/ui/btn_creditos.png  -> TODO (tela de créditos)
+├─ Sair (TextureButton)       assets/ui/btn_sair.png      -> fecha o jogo
+└─ Config (TextureButton)     assets/ui/btn_config.png    -> TODO (tela de configurações)
 ```
-ENTER/ESPAÇO inicia (`SceneManager.start_campaign()`), ESC sai.
-Para botões clicáveis (mouse), troque os Labels por `Button` e conecte o sinal `pressed`.
+- Hover clareia o botão; apertar escurece (feito por código, `modulate`).
+- Atalhos: ENTER/ESPAÇO joga, ESC sai.
+- Para mover/redimensionar um botão, edite `offset_*` dele na cena.
+- Para ligar Créditos/Config a uma nova tela, preencha `_on_credits_pressed` / `_on_config_pressed`.

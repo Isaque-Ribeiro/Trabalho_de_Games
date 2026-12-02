@@ -18,6 +18,11 @@ const BINDINGS: Dictionary = {
 	# Fases de plataforma
 	&"attack_laser": [KEY_J],
 	&"attack_spear": [KEY_K],
+	&"dash": [KEY_L, KEY_SHIFT],
+	&"grapple": [KEY_E],
+	&"special_pulse": [KEY_Q],
+	&"special_shield": [KEY_F],
+	&"special_cannon": [KEY_C],
 	# Geral
 	&"pause": [KEY_P, KEY_ESCAPE],
 }
