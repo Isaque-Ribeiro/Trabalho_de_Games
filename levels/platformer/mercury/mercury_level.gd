@@ -19,6 +19,9 @@ extends LevelBase
 ## Limites da câmera na fase (dois Marker2D: canto superior esquerdo e inferior direito).
 @export var camera_top_left: Marker2D
 @export var camera_bottom_right: Marker2D
+## Câmera automática: os limites crescem para cobrir todo o terreno pintado (camadas TileMapLayer),
+## então aumentar o mapa não exige mover os marcadores. Os marcadores ainda contam (o maior vence).
+@export var auto_camera_bounds := true
 ## Música da fase (id em core/music/music.gd). O SceneManager já toca a planet_music do planeta;
 ## esta linha garante a música quando a cena é aberta direto no editor (F6). Se já estiver tocando, continua.
 @export var music_track: StringName = &"under_the_white_sun"
@@ -72,13 +75,43 @@ func _setup_camera() -> void:
 	var cam := player.get_node_or_null("Camera2D") as Camera2D
 	if cam == null:
 		return
-	if camera_top_left:
-		cam.limit_left = int(camera_top_left.global_position.x)
-		cam.limit_top = int(camera_top_left.global_position.y)
-	if camera_bottom_right:
-		cam.limit_right = int(camera_bottom_right.global_position.x)
-		cam.limit_bottom = int(camera_bottom_right.global_position.y)
-		# Quem cai abaixo da câmera volta logo, em vez de despencar fora da tela.
-		if "fall_death_y" in player:
-			player.fall_death_y = camera_bottom_right.global_position.y + fall_margin
+	var bounds := _camera_bounds()
+	if bounds.size == Vector2.ZERO:
+		return
+	cam.limit_left = int(bounds.position.x)
+	cam.limit_top = int(bounds.position.y)
+	cam.limit_right = int(bounds.end.x)
+	cam.limit_bottom = int(bounds.end.y)
+	# Quem cai abaixo da câmera volta logo, em vez de despencar fora da tela.
+	if "fall_death_y" in player:
+		player.fall_death_y = bounds.end.y + fall_margin
 	cam.reset_smoothing()  # a câmera já começa no jogador, sem deslizar de longe
+
+
+## Retângulo da câmera: os dois marcadores + (se auto_camera_bounds) todo o terreno pintado.
+func _camera_bounds() -> Rect2:
+	var rect := Rect2()
+	var has := false
+	if camera_top_left and camera_bottom_right:
+		var a := camera_top_left.global_position
+		rect = Rect2(a, camera_bottom_right.global_position - a).abs()
+		has = true
+	if auto_camera_bounds:
+		for layer in find_children("*", "TileMapLayer", true, false):
+			var r := _layer_rect(layer as TileMapLayer)
+			if r.size == Vector2.ZERO:
+				continue
+			rect = rect.merge(r) if has else r
+			has = true
+	return rect if has else Rect2()
+
+
+func _layer_rect(layer: TileMapLayer) -> Rect2:
+	if layer == null or layer.tile_set == null or not layer.visible:
+		return Rect2()
+	var cells := layer.get_used_rect()
+	if cells.size == Vector2i.ZERO:
+		return Rect2()
+	var ts := Vector2(layer.tile_set.tile_size)
+	var local := Rect2(Vector2(cells.position) * ts, Vector2(cells.size) * ts)
+	return layer.global_transform * local

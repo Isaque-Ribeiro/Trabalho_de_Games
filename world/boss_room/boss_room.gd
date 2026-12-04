@@ -2,8 +2,9 @@ class_name BossRoom
 extends Area2D
 ## Sala de chefe estilo Mega Man (Godot 4.x).
 ## Quando o jogador entra: fecha a(s) porta(s) de entrada, trava a câmera na
-## arena, espera um instante e começa a luta. Quando o chefe cai: abre as portas
-## e destrava a câmera.
+## arena, espera um instante e começa a luta. Quando o chefe cai, aparece o cristal
+## (EnergyGem.mercury(), como a Energia Matriz de Vênus); só depois que o jogador o
+## coleta as portas abrem e a câmera destrava.
 ##
 ## Este Area2D é o gatilho: uma faixa logo DEPOIS da porta de entrada, dentro
 ## da arena (para a porta não fechar em cima do jogador).
@@ -26,8 +27,12 @@ signal fight_ended
 @export var camera_time := 0.8
 ## Pausa entre a porta fechar e o chefe começar a atacar.
 @export var intro_delay := 1.0
-## Pausa entre o chefe cair e as portas abrirem.
+## Pausa entre o chefe cair e o cristal aparecer (ou as portas abrirem, sem cristal).
 @export var victory_delay := 1.5
+## Cristal que o chefe deixa: as portas só abrem depois que o jogador o coleta.
+@export var drop_crystal := true
+## Altura do cristal acima do chão da arena (px).
+@export var crystal_height := 140.0
 
 @export_group("Música")
 ## Música da luta (id em core/music/music.gd): entra do começo quando a porta fecha.
@@ -98,7 +103,39 @@ func _start_fight() -> void:
 
 
 func _on_boss_defeated() -> void:
+	var where: Vector2 = boss.global_position if boss != null else global_position
 	await get_tree().create_timer(victory_delay).timeout
+	if drop_crystal:
+		var gem := EnergyGem.mercury()
+		gem.z_index = 5           # na frente do fundo e das camadas da arena
+		gem.collected.connect(_open_after_victory)
+		get_parent().add_child(gem)
+		gem.global_position = _crystal_spot(where)
+	else:
+		_open_after_victory()
+
+
+## Onde o cristal aparece (global): na coluna em que o chefe caiu, crystal_height px acima do chão.
+## O raio parte da altura do chefe (que estava no ar da arena), para não bater no teto.
+func _crystal_spot(boss_pos: Vector2) -> Vector2:
+	var rect := _arena_rect()
+	var x := boss_pos.x
+	var top := boss_pos.y
+	var bottom := boss_pos.y + 1200.0
+	if rect.size != Vector2.ZERO:
+		x = clampf(x, rect.position.x + 260.0, rect.end.x - 260.0)
+		top = clampf(top, rect.position.y, rect.end.y)
+		bottom = rect.end.y + 200.0
+	var query := PhysicsRayQueryParameters2D.create(Vector2(x, top), Vector2(x, bottom), 1)
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		return Vector2(x, hit["position"].y - crystal_height)
+	if rect.size != Vector2.ZERO:
+		return Vector2(x, rect.end.y - 120.0 - crystal_height)
+	return Vector2(x, boss_pos.y)
+
+
+func _open_after_victory() -> void:
 	if boss_music != &"" and _music_before != &"":
 		Music.play_track(_music_before)
 	for door in entrance_doors + exit_doors:

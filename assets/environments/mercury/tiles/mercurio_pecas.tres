@@ -1,6 +1,6 @@
 [gd_resource type="TileSet" format=3 uid="uid://bn1cals5dxbnl"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/mercury/tiles/mercurio_pecas_atlas.png" id="1_vmyqd"]
+[ext_resource type="Texture2D" uid="uid://buwk1n75l6k6o" path="res://assets/environments/mercury/tiles/mercurio_pecas_atlas.png" id="1_vmyqd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqd5x"]
 texture = ExtResource("1_vmyqd")

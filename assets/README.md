@@ -9,6 +9,9 @@ assets/
 │  ├─ bosses/<nome>/      magnar/ (boss_*, acid_*, meteor_*), program/ (Pr0gr4m-revive: boss_anim + boss_frames.tres)
 │  └─ monsters/<nome>/    Marte: cloud/, mud/, spider/ (sheets + monster_meta.json) — pendência M3
 ├─ objects/               itens genéricos do mapa: gem/ (Energia Matriz), heart/ (cura)
+├─ objects/checkpoint_mercury/  poste de checkpoint de Mercúrio (4 quadros; folha em source/)
+├─ objects/spikes_mercury/  espinhos de chão de Mercúrio: spikes_left/mid/right (fileira montada pelo spikes.gd) + pieces/ (12 peças soltas)
+├─ objects/gem_mercury/  cristal azul de Mercúrio (33 quadros; folha original em source/, ignorada pelo Godot)
 ├─ ui/boss/program/      barra de vida e letreiro do Pr0gr4m-revive (peças recortadas; originais em source/, ignorados pelo Godot)
 ├─ environments/<planeta>/
 │  ├─ mercury/            backgrounds/ (fundo_mercurio, arena_boss), tiles/ (atlas, TileSets .tres, shader do terreno),

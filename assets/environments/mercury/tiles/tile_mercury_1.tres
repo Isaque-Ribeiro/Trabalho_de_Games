@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3 uid="uid://brvva574tpjpq"]
 
-[ext_resource type="Texture2D" path="res://assets/environments/mercury/tiles/tiles_mercurio_v1.png" id="1_858va"]
-[ext_resource type="Texture2D" path="res://assets/environments/mercury/tiles/cenario_2.png" id="2_neyxg"]
+[ext_resource type="Texture2D" uid="uid://0k5f1s2ocuab" path="res://assets/environments/mercury/tiles/tiles_mercurio_v1.png" id="1_858va"]
+[ext_resource type="Texture2D" uid="uid://vfoqofsfnu7o" path="res://assets/environments/mercury/tiles/cenario_2.png" id="2_neyxg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jovl0"]
 texture = ExtResource("1_858va")

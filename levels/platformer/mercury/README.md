@@ -14,3 +14,7 @@ Herói: o `PlayerPlatformer` de todos os planetas, com `data/physics/mercury_phy
 chefe em `entities/bosses/program/`, objetos em `world/`, arte em `assets/environments/mercury/` e `assets/characters/`.
 
 Morte: tela de fim (ENTER tenta de novo do último checkpoint, ESC volta aos planetas). Checkpoint e pulo duplo ficam no `GameState`.
+
+Câmera: os limites cobrem sozinhos todo o terreno pintado (qualquer `TileMapLayer` da fase, inclusive a arena) somado aos
+marcadores `CameraTopLeft`/`CameraBottomRight`. Aumentar o mapa não exige mover os marcadores; desligue `auto_camera_bounds`
+para voltar a usar só os marcadores. A queda é fatal `fall_margin` px abaixo do limite inferior.

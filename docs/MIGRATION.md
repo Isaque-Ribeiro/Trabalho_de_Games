@@ -351,6 +351,29 @@ sair da caverna dispara o Golem → Golem derrotado → clareia → volta à sel
   gravidade de Marte o herói subia mais de 1300 px e morria na queda. O herói agora usa `platform_on_leave = DO_NOTHING`, e a plataforma sobe a
   350 px/s freando nos últimos 160 px.
 
+## Extra: cristal de Mercúrio
+- O Pr0gr4m-revive agora deixa um cristal azul ao morrer (`EnergyGem.mercury()`, mesmo comportamento da Energia Matriz de Vênus).
+- As portas da arena só abrem depois que o jogador coleta o cristal (`BossRoom.drop_crystal`).
+- Arte: `assets/objects/gem_mercury/gem_00..32.png` (200x230), recortada da folha em `assets/objects/gem_mercury/source/`.
+  Quadros: aparecer 0–3, materializar 4–8, flutuar 9–16, brilho 17–24, sumir 25–32.
+- `EnergyGem` ficou configurável (arte, quantidade de quadros, listas por etapa, escala); `EnergyGem.new()` continua sendo o de Vênus.
+
+## Extra: checkpoint de Mercúrio
+- Arte nova do checkpoint: poste vazio antes de ser pego; ao tocar, a bandeira azul aparece e fica hasteada.
+- `assets/objects/checkpoint_mercury/checkpoint_00..03.png` (00 = bandeira cheia, 03 = poste vazio).
+- `checkpoint.gd` cria o sprite sozinho e apoia a base no chão; `Checkpoint1` e `Checkpoint2` deixaram de ser invisíveis.
+
+## Extra: correções em Mercúrio (bandeira, câmera, cristal)
+- Checkpoint: a bandeira tem `z_index = 1` (as camadas de tiles vêm depois na árvore e cobriam o poste); aviso claro se a arte não foi importada.
+- Câmera: `MercuryLevel.auto_camera_bounds` estende os limites para cobrir todo o terreno pintado (marcadores continuam valendo).
+- Cristal do chefe: o raio que acha o chão parte da altura do chefe (antes partia do topo da arena e podia bater no teto,
+  deixando o cristal fora da tela); o cristal tem `z_index = 5`.
+
+## Extra: arte dos espinhos de Mercúrio
+- `world/spikes/spikes.gd` monta uma fileira de espinhos de chão com a largura do retângulo de colisão (substitui o Polygon2D provisório).
+- Arte em `assets/objects/spikes_mercury/` (pontas + peça do meio, recortadas da folha em `source/`), mais 12 peças soltas em `pieces/`.
+- Só as peças de chão foram usadas (as de parede/teto da folha ficaram de fora).
+
 ## Conflitos previstos antes das etapas 3 e 4 (todos resolvidos — mantido como histórico)
 - **Mesmos caminhos** já existem em Marte (prova de que o padrão bate, mas exigem fusão manual, não cópia): `core/*`, `data/campaign.gd`,
   `data/definitions/*`, `data/levels/*.tres`, `entities/players/*`, `entities/enemies/triangle/*`, `levels/platformer/platformer_level.*`,

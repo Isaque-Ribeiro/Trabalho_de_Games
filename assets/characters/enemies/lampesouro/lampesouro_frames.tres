@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://btq2avrijkxq6"]
 
-[ext_resource type="Texture2D" path="res://assets/characters/enemies/lampesouro/lampesouro_anim.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://dofijjdk874dp" path="res://assets/characters/enemies/lampesouro/lampesouro_anim.png" id="1"]
 
 [sub_resource type="AtlasTexture" id="a2_0"]
 atlas = ExtResource("1")
@@ -60,7 +60,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a2_0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"alert",
 "speed": 6.0
 }, {
@@ -77,7 +77,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a3_0")
 }],
-"loop": false,
+"loop": 0,
 "name": &"charge",
 "speed": 3.4
 }, {
@@ -85,7 +85,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a3_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"cooldown",
 "speed": 6.0
 }, {
@@ -93,7 +93,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a0_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"dead",
 "speed": 6.0
 }, {
@@ -104,7 +104,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a3_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"fire",
 "speed": 9.0
 }, {
@@ -121,7 +121,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a0_1")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 4.0
 }, {
@@ -135,7 +135,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("a1_2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"walk",
 "speed": 7.0
 }]
