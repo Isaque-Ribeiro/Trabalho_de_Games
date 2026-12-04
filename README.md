@@ -13,13 +13,24 @@ Port do jogo em Python/pygame para Godot, com a arquitetura pensada para várias
 2. No Project Manager: **Import** > escolha o arquivo `project.godot` desta pasta > **Import & Edit**.
 3. Aperte **F5** (rodar o projeto). A cena principal é o menu. ENTER inicia.
 
-### Se aparecerem erros vermelhos na primeira abertura
-- `Could not find type "Enemy"` (ou outro nome): é o cache de classes ainda sendo criado.
-  Use **Project > Reload Current Project**. Costuma resolver tudo.
-- Erro em uma cena `.tscn` específica: abra o README da pasta dela. Cada um traz a árvore de nós
-  e o passo a passo para remontar a cena no editor. Os scripts `.gd` continuam valendo.
-  (Este projeto foi escrito sem poder executar o Godot, então pequenos ajustes são esperados.
-  Mande a mensagem de erro e corrigimos juntos.)
+### Se aparecerem erros vermelhos na primeira abertura (ou depois de clonar / trocar de branch)
+Sintomas: vários `Failed to load script ... "Parse error"` (até em scripts simples, como `weapon_data.gd`) e, ao escolher
+um planeta, `Invalid access to property or key 'intro_cutscene' on a base object of type 'Nil'`.
+O jogo também mostra um aviso amarelo no topo da tela quando detecta isso.
+
+Causa: o cache do Godot (pasta `.godot/`) está apontando para scripts que mudaram de lugar, ou a cópia está desatualizada/misturada.
+1. Feche o Godot.
+2. No terminal, dentro da pasta do projeto:
+   ```
+   git checkout re-source
+   git pull
+   git status
+   ```
+   O `git status` deve estar limpo (sem "both modified" e sem arquivos soltos de outra branch; `git clean -n` lista os soltos).
+3. Apague a pasta **`.godot`** (o Godot recria; ela não vai para o git).
+4. Abra de novo no **Godot 4.7** e espere a importação terminar. Avisos de "invalid UID" na primeira importação são normais.
+
+Se ainda sobrar erro, o **primeiro** da aba Erros é a causa; o resto costuma ser efeito cascata.
 
 ## Controles (mapa completo: `core/controls/README.md`)
 Nave: setas ou A/D mover | ESPAÇO atirar (segurar) | M míssil | R recarregar | ESC pausa

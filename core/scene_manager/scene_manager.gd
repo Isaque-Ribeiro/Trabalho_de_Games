@@ -41,6 +41,60 @@ func _ready() -> void:
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.level_failed.connect(_on_level_failed)
 	set_process(false)
+	_check_project.call_deferred()
+
+
+# --- checagem do projeto ---------------------------------------------------------
+# Quem clona o repositório ou troca de branch com o Godot já aberto fica com o cache da pasta .godot/
+# apontando para scripts que mudaram de lugar. Aí vários scripts dão "Parse error" e as fases não
+# carregam. Em vez de travar mais tarde, avisa logo na tela o que fazer.
+
+const FIX_HINT := "Feche o Godot, apague a pasta .godot do projeto e abra de novo (Godot 4.7).\nConfira também se está na branch certa e atualizada (git status sem conflitos)."
+const CORE_SCRIPTS := [
+	"res://data/definitions/level_data.gd",
+	"res://data/definitions/wave_plan.gd",
+	"res://data/definitions/weapon_data.gd",
+	"res://entities/players/platformer/player_platformer.gd",
+]
+
+
+func _check_project() -> void:
+	var problems: PackedStringArray = []
+	for entry in ProjectSettings.get_global_class_list():
+		var path: String = entry.get("path", "")
+		if path != "" and not ResourceLoader.exists(path):
+			problems.append("classe %s aponta para um arquivo que não existe: %s" % [entry.get("class", "?"), path])
+	for path in CORE_SCRIPTS:
+		var script := load(path) as Script
+		if script == null or not script.can_instantiate():
+			problems.append("script com erro: %s" % path)
+	if problems.is_empty():
+		return
+	for p in problems:
+		push_error("Projeto: " + p)
+	_show_problem("O projeto não abriu direito (%d problema(s), veja a aba Erros)." % problems.size())
+
+
+## Mostra um aviso por cima de tudo, com o que fazer.
+func _show_problem(title: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 120
+	var box := PanelContainer.new()
+	box.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	box.position = Vector2(-700, 40)
+	box.custom_minimum_size = Vector2(1400, 0)
+	var label := Label.new()
+	label.text = title + "\n\n" + FIX_HINT + "\n\n(clique para fechar)"
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override(&"font_size", 30)
+	label.add_theme_color_override(&"font_color", Color(1.0, 0.8, 0.4))
+	box.add_child(label)
+	box.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed:
+			layer.queue_free())
+	layer.add_child(box)
+	add_child(layer)
 
 
 # --- carregamento do planeta ---------------------------------------------------
@@ -151,7 +205,12 @@ func start_planet(index: int) -> void:
 
 
 func _begin_planet(index: int) -> void:
-	var intro: StringName = _ld(index).intro_cutscene
+	var ld := _ld(index)
+	if ld == null:
+		push_error("SceneManager: não consegui carregar %s." % Campaign.LEVELS[index])
+		_show_problem("Não consegui carregar o planeta (%s)." % Campaign.LEVELS[index])
+		return
+	var intro: StringName = ld.intro_cutscene
 	if intro in Cutscenes.ONCE:
 		if GameState.has_seen(intro):
 			intro = &""
