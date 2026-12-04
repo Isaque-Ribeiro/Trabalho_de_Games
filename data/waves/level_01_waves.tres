@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WavePlan" load_steps=5 format=3]
 
-[ext_resource type="Script" path="res://data/wave_plan.gd" id="1_wp"]
-[ext_resource type="PackedScene" path="res://entities/enemy/enemy.tscn" id="2_en"]
+[ext_resource type="Script" path="res://data/definitions/wave_plan.gd" id="1_wp"]
+[ext_resource type="PackedScene" path="res://entities/enemies/triangle/enemy.tscn" id="2_en"]
 [ext_resource type="Resource" path="res://data/enemies/triangle.tres" id="3_ed"]
 [ext_resource type="PackedScene" path="res://entities/projectiles/enemy_bullet.tscn" id="4_eb"]
 

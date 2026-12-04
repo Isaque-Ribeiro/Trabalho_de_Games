@@ -13,6 +13,8 @@ var score: int = 0
 
 func _ready() -> void:
 	get_tree().paused = false     # garante que não herdamos uma pausa anterior
+	if scene_file_path != "":
+		GameState.current_level_path = scene_file_path   # para o "tentar de novo" (veio de Marte)
 
 
 func add_score(points: int) -> void:

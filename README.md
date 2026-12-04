@@ -1,4 +1,9 @@
-# Invasores (Godot 4.7.2) - base escalável
+# RE:SOURCE (Godot 4.7.2) - projeto unificado
+
+Projeto que reúne as fases dos três planetas. Base = branch de Vênus no padrão de pastas de Marte; a fase de plataforma de
+Mercúrio entrou na Etapa 3 e a de Marte na Etapa 4. Planetas: Mercúrio → Vênus → Marte (cada um libera o próximo; F9 na seleção libera todos).
+**Antes de mexer, leia `docs/ARCHITECTURE.md` (onde fica cada coisa) e `docs/MIGRATION.md` (o que mudou de lugar).**
+
 
 Port do jogo em Python/pygame para Godot, com a arquitetura pensada para várias fases
 (nave e plataforma). Visual provisório em polígonos; a arte final entra depois sem mexer na lógica.
@@ -16,9 +21,10 @@ Port do jogo em Python/pygame para Godot, com a arquitetura pensada para várias
   (Este projeto foi escrito sem poder executar o Godot, então pequenos ajustes são esperados.
   Mande a mensagem de erro e corrigimos juntos.)
 
-## Controles
-Nave: setas ou A/D mover | ESPAÇO atirar (segurar) | M míssil | R recarregar | P ou ESC pausa
-Astronauta (fase de plataforma): A/D andar | ESPAÇO pular | J laser | K lança
+## Controles (mapa completo: `core/controls/README.md`)
+Nave: setas ou A/D mover | ESPAÇO atirar (segurar) | M míssil | R recarregar | ESC pausa
+Astronauta (o mesmo nos três planetas): A/D ou setas andar | ESPAÇO/W/↑ pular | S/↓ agachar/descer | J laser | K golpe | SHIFT dash | E gancho |
+L estocada | I/U arremessar lança | C/F/Q poderes | R recarregar | ESC pausa
 
 ## Regras (as mesmas do Python)
 - Ondas de 5, 6, 7, 8, 9 e 10 naves. Cada nave aguenta 5 tiros.
@@ -49,8 +55,9 @@ Astronauta (fase de plataforma): A/D andar | ESPAÇO pular | J laser | K lança
 5. **Contrato de fase** (`LevelBase`): toda fase termina com `complete_level()` ou `fail_level()`.
 
 ## Camadas de colisão (já nomeadas em Project Settings)
-1 world | 2 player | 3 enemy | 4 player_projectile | 5 enemy_projectile
+1 world | 2 player | 3 enemy | 4 player_projectile | 5 enemy_projectile | 6 oneway | 7 breakable
 Tiro do jogador: layer 4, mask 3. Tiro inimigo: layer 5, mask 2. Hurtboxes: layer = facção do dono, mask 0.
+Tabela com valores e regras: `docs/ARCHITECTURE.md`, seção 5.
 
 ## Como criar uma fase nova de nave (3 passos)
 1. Duplique `data/waves/level_02_waves.tres` e mude os números.
@@ -58,9 +65,9 @@ Tiro do jogador: layer 4, mask 3. Tiro inimigo: layer 5, mask 2. Hurtboxes: laye
 3. Crie um `LevelData` (.tres) apontando para a cena e acrescente o caminho em `data/campaign.gd`.
 
 ## Ordem de leitura sugerida
-`core/` > `data/` > `components/` > `entities/` > `levels/shooter/` > `ui/` > `effects/`
+`docs/` > `core/` > `data/` > `components/` > `entities/` > `world/` > `levels/` > `ui/` > `effects/`
 
 ## O que já está adiantado para o futuro
-- Astronauta com lança e laser (`entities/player_platformer`) e fase de teste (`levels/platformer`), fora da campanha.
+- Astronauta com lança e laser (`entities/players/platformer`) e fase de teste (`levels/platformer`), fora da campanha.
 - Gancho para chefe em `shooter_level.gd` (`_on_wave_cleared`).
 - Contrato `LevelBase` que aceita qualquer gênero.

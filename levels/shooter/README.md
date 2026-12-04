@@ -8,7 +8,7 @@ ShooterLevel (Node2D)        shooter_level.gd
 ├─ Starfield (Node2D)        effects/starfield/starfield.gd
 ├─ Projectiles (Node2D)      GRUPO "projectile_container" (aba Node > Groups)
 ├─ WaveManager (Node2D)      wave_manager.gd | pos (0,0) | Plan = data/waves/level_01_waves.tres
-├─ PlayerShip                instância de entities/player_ship/player_ship.tscn | pos (960, 990)
+├─ PlayerShip                instância de entities/players/ship/player_ship.tscn | pos (960, 990)
 ├─ EffectsSpawner            instância de effects/effects_spawner/effects_spawner.tscn
 ├─ Hud                       instância de ui/hud/hud.tscn
 └─ PauseMenu                 instância de ui/pause_menu/pause_menu.tscn

@@ -33,5 +33,14 @@ func take_damage(amount: int) -> void:
 		died.emit()
 
 
+## Recupera vida (coração). Retorna true se realmente curou algo.
+func heal(amount: int) -> bool:
+	if current <= 0 or current >= max_health:
+		return false
+	current = mini(max_health, current + amount)
+	health_changed.emit(current, max_health)
+	return true
+
+
 func is_dead() -> bool:
 	return current <= 0
