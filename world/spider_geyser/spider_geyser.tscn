@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://world/spider_geyser/spider_geyser.gd" id="1_r"]
 [ext_resource type="PackedScene" path="res://entities/enemies/spider/spider.tscn" id="2_r"]
 [ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="3_r"]
+
+[ext_resource type="Texture2D" path="res://assets/environments/mars/effects/spider_geyser_ice.png" id="4_ice"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(1800, 400)
@@ -10,6 +12,7 @@ size = Vector2(1800, 400)
 [node name="SpiderGeyser" type="Node2D"]
 script = ExtResource("1_r")
 spider_scene = ExtResource("2_r")
+ice_texture = ExtResource("4_ice")
 
 [node name="Vent" type="Node2D" parent="."]
 script = ExtResource("3_r")

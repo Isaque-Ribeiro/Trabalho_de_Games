@@ -3,3 +3,5 @@
 Preso: o herói perde **1 de vida por segundo**. **Escape: apertar PULAR 8 vezes em 1 segundo** (`escape_presses` / `escape_window` no herói).
 Ao escapar o monstro fica atordoado 1 s. Também morre a tiros/golpes (3 de vida). `required_kill = true` => o piso 3 exige matar.
 A origem do nó fica nos PÉS. Árvore: CollisionShape2D, Visual, HealthComponent (3), Hurtbox (layer 4), GrabArea (Area2D mask 2).
+
+**Imune a tudo, menos lança** (`Hurtbox.only_tags = [spear]`). Segue-o a `StaticSand` (`effects/static_sand`): areia fina eletrostática com rastro.

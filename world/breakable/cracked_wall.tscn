@@ -1,9 +1,9 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=3 uid="uid://dmrwbb67s7sf7"]
 
-[ext_resource type="Script" path="res://world/breakable/breakable_block.gd" id="1_r"]
-[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
-[ext_resource type="Script" path="res://components/health/health_component.gd" id="3_r"]
-[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
+[ext_resource type="Script" uid="uid://bpxfuvqsb63pl" path="res://world/breakable/breakable_block.gd" id="1_r"]
+[ext_resource type="Script" uid="uid://dqhcnbsuph0v1" path="res://components/shape_visual/shape_visual.gd" id="2_r"]
+[ext_resource type="Script" uid="uid://dkttrqguqddli" path="res://components/health/health_component.gd" id="3_r"]
+[ext_resource type="Script" uid="uid://cx0d4h64srsim" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(40, 120)
@@ -11,31 +11,30 @@ size = Vector2(40, 120)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
 size = Vector2(64, 144)
 
-[node name="CrackedWall" type="StaticBody2D"]
-collision_layer = 1
+[node name="CrackedWall" type="StaticBody2D" unique_id=1491112621]
 collision_mask = 0
 script = ExtResource("1_r")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=293232100]
 shape = SubResource("RectangleShape2D_1")
 
-[node name="Visual" type="Node2D" parent="."]
+[node name="Visual" type="Node2D" parent="." unique_id=1875210465]
 script = ExtResource("2_r")
 points = PackedVector2Array(-20, -60, 20, -60, 20, 60, -20, 60)
 fill_color = Color(0.52, 0.34, 0.26, 1)
 outline_color = Color(0.12, 0.08, 0.06, 1)
-outline_width = 4
+outline_width = 4.0
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=390193551]
 script = ExtResource("3_r")
 max_health = 1
 
-[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1222042578 node_paths=PackedStringArray("health")]
 collision_layer = 32
 collision_mask = 0
 monitoring = false
 script = ExtResource("4_r")
 health = NodePath("../HealthComponent")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=487962815]
 shape = SubResource("RectangleShape2D_2")

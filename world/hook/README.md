@@ -3,3 +3,5 @@
 - Pendurado, o herói fica imune à rajada do golem. PULAR ou Q de novo solta COM IMPULSO para a frente e para cima (atravessa buracos).
 - O item do gancho é `world/pickup/hook_item.tscn`.
 Versão simples (sem pêndulo). Ajustes no herói: `hook_range`, `hook_pull_speed`, `hang_offset`.
+
+Visual: pedra clara com brilho (Glow aditivo) e haste até o teto (z_index 3), para ser vista sobre a franja de rocha escura do piso 2.

@@ -9,3 +9,9 @@ Como montar em qualquer personagem:
 5. Desmarque **Monitoring** (o Hurtbox só precisa ser detectado, não detectar).
 
 `enabled = false` deixa o personagem intocável (usado no piscar da nave).
+
+## Imunidades por tipo de ataque (`only_tags`)
+`receive_hit(damage, tags)`: o golpe agora traz etiquetas. Se `only_tags` estiver **vazio**, aceita tudo (padrão).
+Se tiver etiquetas, só causa dano o golpe que traga pelo menos uma; os outros são **absorvidos** (somem, sem dano) e emitem `blocked`.
+Etiquetas: `spear` (lança, corpo a corpo ou arremessada), `sword` (espada), `laser`, `low` (corpo a corpo dado AGACHADO).
+Hoje: lama = `[spear]`, nuvem = `[laser]`, aranha = `[low]`. Muda no Inspector: nó `Hurtbox` do monstro > `Only Tags`.

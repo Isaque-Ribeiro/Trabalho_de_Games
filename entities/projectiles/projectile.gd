@@ -8,6 +8,7 @@ extends Area2D
 
 @export var speed: float = 1000.0
 @export var damage: int = 1
+@export var hit_tags: Array[StringName] = []     ## tipo do ataque (ex.: &"laser", &"spear"); veja Hurtbox.only_tags
 @export var direction: Vector2 = Vector2.UP
 
 var _spent: bool = false
@@ -48,7 +49,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if _spent:
 		return
 	var hurtbox := area as Hurtbox
-	if hurtbox != null and hurtbox.receive_hit(damage):
+	if hurtbox != null and hurtbox.receive_hit(damage, hit_tags):
 		_spent = true
 		queue_free()
 

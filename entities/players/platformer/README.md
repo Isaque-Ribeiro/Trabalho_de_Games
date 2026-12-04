@@ -41,3 +41,5 @@ PlayerPlatformer (CharacterBody2D)  player_platformer.gd | layer 2 | mask 1 | Ph
 ```
 Ajustes no Inspector: grupos Movimento, Parede, Queda, Agarrão, Gancho, Outros.
 **Para a artista:** troque `Visual` por AnimatedSprite2D (desenho olhando para a DIREITA; o jogo espelha sozinho).
+
+**Visual:** `Visual` agora é `PlayerSprite` (`components/player_sprite`), animado por estado (`_update_sprite`). Agachar usa a anim `crouch` (não achata mais). Golpes carregam etiquetas (`_melee_tags`).

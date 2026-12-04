@@ -77,12 +77,14 @@ var has_sword: bool = false
 var god_mode: bool = false                  # só para testes (tecla de debug)
 var wind_push: float = 0.0                  # aceleração do vento (escrita pelo ScreenLock)
 var crouching: bool = false
+var _melee_tags: Array[StringName] = []      # etiquetas do golpe em andamento (veja Hurtbox.only_tags)
 var death_reason: String = ""
 var held_by: Node = null                    # monstro que está agarrando o herói
 
 var _alive: bool = true
 var _facing: float = 1.0
 var _base_scale: float = 1.0
+var _sprite_mode: bool = false          # true quando o Visual é o PlayerSprite (animado); false = silhueta antiga
 var _body_height: float = 90.0
 var _hurt_height: float = 94.0
 var _was_on_floor: bool = true
@@ -106,6 +108,7 @@ func _ready() -> void:
 	if physics == null:
 		physics = PlanetPhysics.new()
 	_base_scale = absf(_visual.scale.x)
+	_sprite_mode = _visual.has_method(&"play_anim")
 	_muzzle_base_y = _muzzle.position.y
 	_body_height = (_body_shape.shape as RectangleShape2D).size.y
 	_hurt_height = (_hurt_shape.shape as RectangleShape2D).size.y
@@ -274,13 +277,13 @@ func _set_crouch(on: bool) -> void:
 	(_hurt_shape.shape as RectangleShape2D).size.y = _hurt_height * squash
 	_body_shape.position.y = shift
 	_hurt_shape.position.y = shift
-	_visual.position.y = shift
+	_visual.position.y = 0.0 if _sprite_mode else shift     # sprite já tem pose agachada: pés ficam no chão
 	_muzzle.position.y = _muzzle_base_y + shift      # laser sai mais baixo agachado
 	_update_visual_scale()
 
 
 func _update_visual_scale() -> void:
-	var squash := 0.55 if crouching else 1.0
+	var squash := 0.55 if crouching and not _sprite_mode else 1.0     # sprite NÃO achata: usa a anim "crouch"
 	_visual.scale = Vector2(_base_scale * _facing, _base_scale * squash)
 
 
@@ -322,6 +325,29 @@ func _tick_timers(delta: float) -> void:
 	hurtbox.enabled = _invuln_left <= 0.0
 	_visual.visible = _invuln_left <= 0.0 or int(_invuln_left * 12.0) % 2 == 0   # pisca
 	_visual.modulate = Color(0.6, 0.8, 1.0) if _paralyzed_left > 0.0 else Color.WHITE
+	_update_sprite()
+
+
+## Escolhe a animação pelo estado do herói (só com PlayerSprite; com a silhueta antiga não faz nada).
+func _update_sprite() -> void:
+	if not _sprite_mode:
+		return
+	var anim: StringName = &"idle"
+	var anim_speed := 1.0
+	if _grapple == Grapple.PULL:
+		anim = &"hook"
+	elif _grapple == Grapple.HANG:
+		anim = &"hang"
+	elif held_by != null or _paralyzed_left > 0.0:
+		anim = &"hurt"
+	elif crouching:
+		anim = &"crouch"
+	elif not is_on_floor():
+		anim = &"jump" if velocity.y < 0.0 else &"fall"
+	elif absf(velocity.x) > 20.0:
+		anim = &"run"
+		anim_speed = clampf(absf(velocity.x) / physics.walk_speed_px(), 0.5, 1.25)   # passos acompanham a velocidade
+	_visual.call(&"play_anim", anim, anim_speed)
 
 
 # ================================================================ gancho
@@ -411,6 +437,10 @@ func _start_melee(kind: StringName) -> void:
 	var data: Dictionary = MELEE[kind]
 	var size: Vector2 = data["size"]
 	_melee_damage = data["damage"]
+	_melee_tags.clear()
+	_melee_tags.append(&"spear" if kind == &"spear" else &"sword")
+	if crouching:
+		_melee_tags.append(&"low")                 # golpe agachado: único que machuca a aranha
 	_melee_left = data["time"]
 	(_melee_shape.shape as RectangleShape2D).size = size
 	var melee_y := -4.0
@@ -430,7 +460,7 @@ func _start_melee(kind: StringName) -> void:
 func _on_melee_area_entered(area: Area2D) -> void:
 	var target := area as Hurtbox
 	if target != null:
-		target.receive_hit(_melee_damage)
+		target.receive_hit(_melee_damage, _melee_tags)
 
 
 func _throw_spear(direction: Vector2) -> void:
@@ -453,5 +483,8 @@ func _on_died() -> void:
 	hurtbox.enabled = false
 	if death_reason == "":
 		death_reason = "SEM VIDA"
-	hide()
+	if _sprite_mode:
+		_visual.call(&"play_anim", &"death")        # cai no chão (não some)
+	else:
+		hide()
 	died.emit()

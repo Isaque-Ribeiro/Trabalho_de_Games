@@ -68,7 +68,7 @@ size = Vector2(7680, 500)
 size = Vector2(100, 2150)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12"]
-size = Vector2(12800, 400)
+size = Vector2(12800, 1000)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13"]
 size = Vector2(300, 450)
@@ -104,13 +104,13 @@ size = Vector2(3140, 100)
 size = Vector2(3800, 1200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_23"]
-size = Vector2(2800, 400)
+size = Vector2(22400, 900)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_24"]
 size = Vector2(800, 400)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_25"]
-size = Vector2(300, 600)
+size = Vector2(11900, 700)
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
@@ -382,7 +382,7 @@ cap_top = false
 tint = Color(0.92, 0.84, 0.8, 1)
 
 [node name="F3_Ground" type="StaticBody2D" parent="Terrain" index="11" unique_id=1326573240]
-position = Vector2(6400, 3373)
+position = Vector2(6400, 3673)
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Terrain/F3_Ground" index="0" unique_id=1897544590]
@@ -620,6 +620,27 @@ required_kill = true
 position = Vector2(7000, 2823)
 required_kill = true
 
+[node name="F2_Golem_Start1" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(20400, 1774)
+
+[node name="F2_Golem_Start2" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(18400, 1774)
+
+[node name="F2_Golem_AfterSpiders" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(2400, 1774)
+
+[node name="F3_Golem1" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(1600, 3173)
+
+[node name="F3_Golem2" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(5000, 3173)
+
+[node name="F3_Golem3" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(8500, 3173)
+
+[node name="F3_Golem4" parent="Monsters" instance=ExtResource("20_r")]
+position = Vector2(11200, 3173)
+
 [node name="Items" type="Node2D" parent="." index="16" unique_id=1731874431]
 
 [node name="CrackedWall" parent="Items" index="0" unique_id=468818124 instance=ExtResource("11_r")]
@@ -708,11 +729,10 @@ shape = SubResource("RectangleShape2D_26")
 [node name="Triggers" type="Node2D" parent="." index="18" unique_id=2009713033]
 
 [node name="Storm1Start" type="Area2D" parent="Triggers" index="0" unique_id=291308095]
-position = Vector2(21800, 1674)
+position = Vector2(12000, 1824)
 script = ExtResource("18_r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Storm1Start" index="0" unique_id=465043254]
-position = Vector2(-4, 0)
 shape = SubResource("RectangleShape2D_23")
 
 [node name="Storm1End" type="Area2D" parent="Triggers" index="1" unique_id=593649909]
@@ -723,7 +743,7 @@ script = ExtResource("18_r")
 shape = SubResource("RectangleShape2D_24")
 
 [node name="Storm2Start" type="Area2D" parent="Triggers" index="2" unique_id=56743210]
-position = Vector2(7600, 3023)
+position = Vector2(6850, 3023)
 script = ExtResource("18_r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Triggers/Storm2Start" index="0" unique_id=1947073746]
@@ -732,24 +752,10 @@ shape = SubResource("RectangleShape2D_25")
 [node name="Storm1" type="Node" parent="." index="19" unique_id=1586478165]
 script = ExtResource("21_r")
 rules = ExtResource("19_r")
-golem_scene = ExtResource("20_r")
-
-[node name="Golem1" type="Marker2D" parent="Storm1" index="0" unique_id=446596098]
-position = Vector2(19200, 1774)
-
-[node name="Golem2" type="Marker2D" parent="Storm1" index="1" unique_id=155315504]
-position = Vector2(2400, 1774)
 
 [node name="Storm2" type="Node" parent="." index="20" unique_id=620944737]
 script = ExtResource("21_r")
 rules = ExtResource("19_r")
-golem_scene = ExtResource("20_r")
-
-[node name="Golem1" type="Marker2D" parent="Storm2" index="0" unique_id=1371319542]
-position = Vector2(9000, 3173)
-
-[node name="Golem2" type="Marker2D" parent="Storm2" index="1" unique_id=1833715640]
-position = Vector2(10800, 3173)
 
 [node name="BossArena" type="Node2D" parent="."]
 position = Vector2(28100, 0)
