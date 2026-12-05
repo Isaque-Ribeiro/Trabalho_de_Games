@@ -23,41 +23,19 @@ func start_storm() -> void:
 	if active:
 		return
 	active = true
-	var duration := 150.0
-	if rules != null:
-		duration = rules.freeze_time * rules.storm_duration_factor
-	else:
-		push_warning("[Storm] %s sem 'rules' (SurvivalRules): usando %.0f s." % [name, duration])
-	_time_left = duration
+	_time_left = rules.freeze_time * rules.storm_duration_factor
 	_set_hero_storm(true)
 	var overlays := get_tree().get_first_node_in_group(&"screen_overlays") as ScreenOverlays
 	if overlays != null:
 		overlays.set_storm(true)
-	call_deferred("_spawn_golems")
+	for child in get_children():
+		if child is Marker2D and golem_scene != null:
+			var golem := golem_scene.instantiate() as Node2D
+			get_tree().current_scene.add_child(golem)
+			golem.global_position = (child as Marker2D).global_position
+			_golems.append(golem)
 	EventBus.toast_requested.emit("TEMPESTADE DE AREIA! Não fique parado.")
 	storm_started.emit()
-
-
-## Um golem por Marker2D filho. Eles nascem DORMINDO (invisíveis) e se formam quando o herói chega perto (veja Golem).
-func _spawn_golems() -> void:
-	if not active:
-		return
-	if golem_scene == null:
-		push_error("[Storm] %s: 'golem_scene' está vazio: nenhum golem será criado!" % name)
-		return
-	var where: Array[String] = []
-	for child in get_children():
-		if not (child is Marker2D):
-			continue
-		var golem := golem_scene.instantiate() as Node2D
-		if golem == null:
-			push_error("[Storm] %s: golem_scene não é um Node2D válido." % name)
-			continue
-		get_tree().current_scene.add_child(golem)
-		golem.global_position = (child as Marker2D).global_position
-		_golems.append(golem)
-		where.append("%s=(%d,%d)" % [child.name, golem.global_position.x, golem.global_position.y])
-	print("[Storm] %s iniciada: %d golem(s) -> %s" % [name, _golems.size(), ", ".join(where)])
 
 
 func end_storm() -> void:
@@ -85,5 +63,5 @@ func _process(delta: float) -> void:
 
 func _set_hero_storm(on: bool) -> void:
 	var hero := get_tree().get_first_node_in_group(&"hero") as PlayerPlatformer
-	if hero != null:
+	if hero != null and hero.survival != null:
 		hero.survival.storm_active = on

@@ -11,8 +11,3 @@ Storm1 (Node)         storm_controller.gd | Rules = mars_survival.tres | Golem S
 └─ Golem2 (Marker2D)
 ```
 Ligue um `ZoneTrigger` ao método `start_storm()` (aba Nó > Sinais > triggered). Na fase de Marte: `Storm1` (piso 2) e `Storm2` (piso 3).
-
-**Spawn robusto:** `_spawn_golems()` cria um golem por `Marker2D` (dormindo; ele mesmo se forma quando o herói chega perto) e escreve no Output
-`[Storm] <nome> iniciada: N golem(s) -> posições`. Avisa (erro vermelho) se `golem_scene` estiver vazio.
-**Gatilhos:** `Storm1Start` cobre o piso 2 INTEIRO e `Storm2Start` o piso 3 inteiro (a partir de x=900, para não encostar no `Storm1End`, x 0-800).
-Assim a tempestade começa em qualquer ponto de teste (F5/F6/F8) e em qualquer caminho de queda.

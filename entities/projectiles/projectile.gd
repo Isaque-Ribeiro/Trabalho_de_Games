@@ -8,8 +8,11 @@ extends Area2D
 
 @export var speed: float = 1000.0
 @export var damage: int = 1
-@export var hit_tags: Array[StringName] = []     ## tipo do ataque (ex.: &"laser", &"spear"); veja Hurtbox.only_tags
 @export var direction: Vector2 = Vector2.UP
+## Tiros do herói: também acertam quem tem take_damage() (inimigos, chefe e baterias de Mercúrio).
+@export var hits_take_damage: bool = false
+## false = ignora os blocos de Marte que só quebram com a lança arremessada (Hurtbox na camada 7).
+@export var breaks_blocks: bool = true
 
 var _spent: bool = false
 
@@ -39,9 +42,9 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	position += direction * speed * delta
 	# Saiu da tela? Remove (senão objetos se acumulam para sempre).
-	# Área visível em coordenadas do MUNDO (funciona com câmera que se move).
-	var visible_area: Rect2 = get_canvas_transform().affine_inverse() * get_viewport_rect()
-	if not visible_area.grow(250.0).has_point(global_position):
+	# retângulo visível EM COORDENADAS DO MUNDO (a câmera da fase de plataforma rola)
+	var visible_world: Rect2 = get_canvas_transform().affine_inverse() * get_viewport_rect()
+	if not visible_world.grow(250.0).has_point(global_position):
 		queue_free()
 
 
@@ -49,16 +52,40 @@ func _on_area_entered(area: Area2D) -> void:
 	if _spent:
 		return
 	var hurtbox := area as Hurtbox
-	if hurtbox != null and hurtbox.receive_hit(damage, hit_tags):
+	if hurtbox != null:
+		if not breaks_blocks and (hurtbox.collision_layer & Damage.BREAKABLE_LAYER) != 0:
+			return
+		if hurtbox.receive_hit(damage):
+			_spent = true
+			queue_free()
+		return
+	if hits_take_damage:
+		_try_take_damage(area)
+
+
+func _try_take_damage(target: Node) -> void:
+	var receiver := Damage.resolve(target, breaks_blocks)
+	if receiver != null and not receiver is Hurtbox and Damage.deal(receiver, damage, global_position):
 		_spent = true
 		queue_free()
 
 
-func _on_body_entered(_body: Node2D) -> void:
-	# Bateu no terreno. Adiado para o acerto em Hurtbox (mesmo quadro) ser contado primeiro.
+## Tiros que têm "world" na máscara (ex.: laser do astronauta, lança de Marte) somem ao bater no cenário.
+## A remoção é ADIADA: se no mesmo quadro o tiro também tocou um Hurtbox, o acerto conta primeiro.
+func _on_body_entered(body: Node2D) -> void:
+	if _spent:
+		return
+	if hits_take_damage:
+		_try_take_damage(body)
+		if _spent:
+			return
+		# atravessa corpos que não são cenário nem inimigo (barreira invisível que só segura inimigos)
+		if body is CollisionObject2D and ((body as CollisionObject2D).collision_layer & 5) == 0:
+			return
 	_despawn_if_unspent.call_deferred()
 
 
 func _despawn_if_unspent() -> void:
-	if is_inside_tree():
+	if not _spent and is_inside_tree():
+		_spent = true
 		queue_free()

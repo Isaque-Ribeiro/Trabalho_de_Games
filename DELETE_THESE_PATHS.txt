@@ -1,0 +1,8 @@
+# Apague estas pastas inteiras após extrair o patch.
+# São caminhos relativos à raiz do projeto (a pasta que contém project.godot).
+
+entities/player_platformer/
+entities/player_ship/
+entities/players/mars/
+entities/players/mercury/
+ui/mercury_hud/

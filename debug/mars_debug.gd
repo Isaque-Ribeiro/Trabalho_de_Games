@@ -1,5 +1,5 @@
 extends Node
-## ATALHOS DE TESTE da fase de Marte. REMOVA este nó (MarsDebug) antes da versão final.
+## ATALHOS DE TESTE da fase de Marte. Só funcionam rodando PELO EDITOR (OS.has_feature("editor")).
 ##
 ##  F1 início | F2 buraco 2 (plataformas) | F3 buraco 3 (gancho) | F4 chão que desaba
 ##  F5 piso 2 (queda) | F6 piso 2 (aranhas) | F7 piso 3 (espada) | F8 piso 3 (tempestade) | F9 saída
@@ -14,6 +14,8 @@ const KEYS: Dictionary = {
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not OS.has_feature("editor"):      # só rodando pelo editor; no jogo exportado os atalhos não existem
+		return
 	if not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	var hero := get_tree().get_first_node_in_group(&"hero") as PlayerPlatformer

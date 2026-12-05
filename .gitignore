@@ -1,20 +1,12 @@
-# Godot 4+ specific ignores
+# Godot 4 - arquivos para ignorar
 .godot/
-
-# Godot-specific ignores
 .import/
 export.cfg
 export_presets.cfg
 
-# Imported translations (automatically generated from .po files)
-*.translation
-
-# Mono / C# builds (caso use C#)
-.mono/
-data_*/
-mono_crash.*.json
-
-# System / IDE
+# SO arquivos
 .DS_Store
 Thumbs.db
-EOF
+
+# Visual Studio
+.vs/

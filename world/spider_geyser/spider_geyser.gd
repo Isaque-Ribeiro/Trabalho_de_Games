@@ -5,8 +5,6 @@ extends Node2D
 @export var spider_scene: PackedScene
 @export var count: int = 3
 @export var spawn_interval: float = 0.9
-@export var ice_texture: Texture2D             ## bola de gelo (a aranha "voa" assim e depois vira aranha)
-@export var ice_time: float = 0.7               ## quanto tempo dura como bola (≈ tempo de voo)
 
 @onready var _trigger: Area2D = $Trigger
 @onready var _jet: Node2D = $Jet
@@ -34,25 +32,5 @@ func _spawn_all() -> void:
 		get_tree().current_scene.add_child(spider)
 		spider.global_position = global_position + Vector2(0.0, -40.0)
 		spider.velocity = Vector2(randf_range(-350.0, 350.0), -650.0)     # cuspida para cima
-		_hatch(spider)
 		await get_tree().create_timer(spawn_interval).timeout
 	_jet.visible = false
-
-
-## Esconde a aranha, mostra a bola de gelo voando e, depois de ice_time, a aranha "nasce" (anim "spawn").
-func _hatch(spider: Spider) -> void:
-	var visual := spider.get_node_or_null(^"Visual") as Node2D
-	if visual == null or ice_texture == null:
-		return
-	visual.visible = false
-	var ball := Sprite2D.new()
-	ball.texture = ice_texture
-	ball.position = Vector2(0.0, -45.0)
-	spider.add_child(ball)
-	await get_tree().create_timer(ice_time).timeout
-	if not is_instance_valid(spider):
-		return
-	ball.queue_free()
-	visual.visible = true
-	if visual.has_method(&"play_anim"):
-		visual.call(&"play_anim", &"spawn")

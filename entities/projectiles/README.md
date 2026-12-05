@@ -19,5 +19,3 @@ o script gira conforme a direção (por isso o laser do astronauta funciona na h
 
 ## Novo projétil
 Duplique `bullet.tscn`, mude velocidade, dano, forma e crie um `WeaponData` que aponte para ele.
-
-**Etiquetas de ataque** (`hit_tags`, veja `components/hurtbox`): `spear_throw` = `spear`, `laser_bolt` = `laser`. Projéteis da nave não têm etiqueta.

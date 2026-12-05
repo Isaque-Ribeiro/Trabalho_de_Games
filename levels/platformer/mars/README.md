@@ -1,6 +1,6 @@
 # levels/platformer/mars - Fase 3: Marte (Lotes A e B)
-Cena herdada de `platformer_level.tscn`. Terreno em CAIXA CINZA (retângulos marrons); a artista troca depois.
-1 "tela" = 1920 px. Herói = 90 px de altura. Pulo = 238 px. Teste com a tecla **3** no menu e os atalhos F1-F11 (`debug/`).
+Cena herdada de `mars_base_level.tscn` (base própria de Marte, classe `MarsBaseLevel`; a base de Vênus é outra). Terreno em CAIXA CINZA (retângulos marrons); a artista troca depois.
+1 "tela" = 1920 px. Herói = 90 px de altura. Pulo = 238 px. Entra pela campanha (Marte, depois da viagem `level_03`). Atalhos F1-F11 (`debug/`) só pelo editor.
 
 ## Mapa (coordenadas X em px)
 **PISO 1 (para a direita)** | zona 0-23200 | vento à esquerda (atrás da nave) e à direita (borda)
@@ -9,7 +9,7 @@ Cena herdada de `platformer_level.tscn`. Terreno em CAIXA CINZA (retângulos mar
 | 0-1400 | Nave e começo |
 | 1400 | Paredão de 400 px: ESCALAR (chutes de parede) |
 | 1400-5760 | Planalto: 3 monstros lama (x 2700, 3800, 4900). Total 3 telas até o buraco 1 |
-| 5760-6560 | **Buraco 1** (800 px, dá para pular). Saliência (x 6200-6560, y 800) em frente à **parede trincada** (x 6560, y 680-800); atrás dela, o gancho. Cair no fundo = morte |
+| 5760-6560 | **Buraco 1** (800 px, dá para pular). Saliência (x 6200-6560, y 800) em frente à **parede trincada** (x 6560, y 680-800); atrás dela, o item de gancho (desde o herói único o gancho é básico: o item só mostra o aviso; ver pendência H3). Cair no fundo = morte |
 | 6560-8480 | Terra firme (1 tela) |
 | 8480-14240 | **Buraco 2** (3 telas): 5 plataformas de gêiser + 2 nuvens CO2 (x 10800, 12900) |
 | 14240-16160 | Terra firme |
@@ -41,7 +41,7 @@ Cena herdada de `platformer_level.tscn`. Terreno em CAIXA CINZA (retângulos mar
 
 ## PARA A ARTISTA (sem programar)
 - Cada retângulo marrom em `Terrain` é terreno. Para desenhar por cima: adicione um Sprite2D dentro do bloco e apague o nó `Visual` dele. **Nunca mexa no `CollisionShape2D`**: é ele que o herói pisa.
-- Paredes de escalada precisam ser RETAS (verticais). Altura do herói = 90 px. Uma tela = 1920 x 1080 px.
+- Paredes de escalada precisam ser RETAS (verticais). Altura do herói = 100 px (era 90 antes do herói único). Uma tela = 1920 x 1080 px.
 - Céu: troque `Sky/Color` por uma imagem. Cores de clima: céu caramelo; tempestade avermelha e escurece (`ScreenOverlays`); pôr do sol azul é só arte de fundo.
 - **Lembrete:** a PAREDE TRINCADA precisa de um desenho que mostre onde atirar a lança.
 - Itens com `Visual` trocável: herói, monstros (lama, nuvem, aranha, golem), plataformas, gêiseres (`Jet`), pedras do gancho, itens.
@@ -55,3 +55,20 @@ Fundo contínuo por profundidade (`Backdrop` = `levels/platformer/mars/backdrop`
 - `boss_encounter.gd` (nó `BossEncounter`): coreografia de entrada (flash, arena, zoom, fundo vira monstro, queda). **F12** (debug) pula direto para o encontro.
 - `BossArena` (x local 28100): `Ground` (topo y 950, com `TerrainSkin`), `WallL/R`, `Zone` (FloorZone 4400×1500), `HeroSpawn`, `BossSpawn`.
 - Detalhes, ataques e colisões: `entities/bosses/golem/README.md`.
+
+
+## Base da fase (`mars_base_level.gd` + `.tscn`, classe `MarsBaseLevel`)
+Herói (o `PlayerPlatformer` de todos os planetas, com `data/physics/mars_physics.tres`: gravidade de Marte, dano de queda e
+sobrevivência), câmera presa ao piso (`ScreenLock`; a câmera do herói fica desligada), HUD padrão (`PlatformerHud`), `ScreenOverlays`,
+pausa e o nó `Projectiles`. Os contadores de sobrevivência aparecem numa linha de texto PROVISÓRIA do HUD até o HUD do traje.
+Contrato da `LevelBase`: `complete_level()` ao vencer, `fail_level()` ao perder. `MarsLevel` (`mars_level.gd`) herda dela e só acrescenta
+o encerramento com o chefe (`BossEncounter`).
+```
+MarsBaseLevel (Node2D)       mars_base_level.gd (herda LevelBase)
+├─ Projectiles (Node2D)      grupo "projectile_container"
+├─ PlayerPlatformer          instância de entities/players/platformer/player_platformer.tscn | physics = mars_physics.tres
+├─ ScreenLock (Camera2D)     screen_lock.gd | Target = ../PlayerPlatformer
+├─ ScreenOverlays / EffectsSpawner
+├─ Hud (CanvasLayer)         ui/platformer_hud/platformer_hud.gd
+└─ PauseMenu
+```

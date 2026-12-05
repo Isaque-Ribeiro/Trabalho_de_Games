@@ -29,7 +29,7 @@ var _flash_rect: ColorRect
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if OS.is_debug_build() and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12:
+	if OS.has_feature("editor") and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12:
 		start()
 
 
@@ -44,7 +44,8 @@ func start() -> void:
 		push_warning("[BossEncounter] faltam herói/câmera/arena/boss_scene: encontro cancelado.")
 		return
 	hero.set_physics_process(false)
-	hero.survival.set_physics_process(false)            # DECISÃO: sobrevivência pausada na luta (traje/frio) — ver README
+	if hero.survival != null:
+		hero.survival.set_physics_process(false)        # DECISÃO: sobrevivência pausada na luta (traje/frio) — ver README
 	await _fade_white(1.0, 1.0)                          # 1 flash branco da saída
 	hero.global_position = (arena.get_node("HeroSpawn") as Marker2D).global_position
 	hero.velocity = Vector2.ZERO

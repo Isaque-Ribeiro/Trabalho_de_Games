@@ -34,6 +34,21 @@ func _ready() -> void:
 	_begin_intermission()
 
 
+## TECLA OCULTA (só para quem desenvolve): O = pular a viagem e ir direto para a superfície do planeta.
+## Não aparece em nenhum menu. Nas versões finais, ponha DEV_SKIP_KEY = false.
+const DEV_SKIP_KEY := true
+
+
+func _input(event: InputEvent) -> void:
+	if DEV_SKIP_KEY and event is InputEventKey and event.pressed and not event.is_echo() \
+			and event.physical_keycode == KEY_O and _state != State.ENDED:
+		get_viewport().set_input_as_handled()      # engole a tecla para nenhum outro menu reagir
+		_state = State.ENDED
+		_player.can_shoot = false
+		_wave_manager.active = false
+		complete_level()
+
+
 func _process(delta: float) -> void:
 	match _state:
 		State.INTERMISSION:

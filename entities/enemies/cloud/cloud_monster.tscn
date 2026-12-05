@@ -1,242 +1,39 @@
-[gd_scene format=3 uid="uid://c13bkkeuli2tp"]
+[gd_scene load_steps=7 format=3]
 
-[ext_resource type="Script" uid="uid://c8q0w86dswkql" path="res://entities/enemies/cloud/cloud_monster.gd" id="1_r"]
-[ext_resource type="Script" uid="uid://cinjnu5g87nsa" path="res://components/monster_sprite/monster_sprite.gd" id="2_r"]
-[ext_resource type="Script" uid="uid://dkttrqguqddli" path="res://components/health/health_component.gd" id="3_r"]
-[ext_resource type="Script" uid="uid://cx0d4h64srsim" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
-[ext_resource type="Texture2D" uid="uid://egc3r0oeohkd" path="res://assets/characters/monsters/cloud/cloud_sheet.png" id="9_tex"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4pqkr"]
-atlas = ExtResource("9_tex")
-region = Rect2(0, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ge0bu"]
-atlas = ExtResource("9_tex")
-region = Rect2(234, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_yxs0t"]
-atlas = ExtResource("9_tex")
-region = Rect2(468, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p7uib"]
-atlas = ExtResource("9_tex")
-region = Rect2(702, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e42y5"]
-atlas = ExtResource("9_tex")
-region = Rect2(936, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tnjcf"]
-atlas = ExtResource("9_tex")
-region = Rect2(1170, 528, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y8y76"]
-atlas = ExtResource("9_tex")
-region = Rect2(0, 352, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_h7v5g"]
-atlas = ExtResource("9_tex")
-region = Rect2(234, 352, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3hd06"]
-atlas = ExtResource("9_tex")
-region = Rect2(468, 352, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vlowa"]
-atlas = ExtResource("9_tex")
-region = Rect2(702, 352, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x1n2v"]
-atlas = ExtResource("9_tex")
-region = Rect2(936, 352, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4j4pr"]
-atlas = ExtResource("9_tex")
-region = Rect2(0, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d38xh"]
-atlas = ExtResource("9_tex")
-region = Rect2(234, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vrnp3"]
-atlas = ExtResource("9_tex")
-region = Rect2(468, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_gasvf"]
-atlas = ExtResource("9_tex")
-region = Rect2(702, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p5ddu"]
-atlas = ExtResource("9_tex")
-region = Rect2(936, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_81c3s"]
-atlas = ExtResource("9_tex")
-region = Rect2(1170, 0, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6oeud"]
-atlas = ExtResource("9_tex")
-region = Rect2(0, 176, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_osd0d"]
-atlas = ExtResource("9_tex")
-region = Rect2(234, 176, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_amjy2"]
-atlas = ExtResource("9_tex")
-region = Rect2(468, 176, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_iatlp"]
-atlas = ExtResource("9_tex")
-region = Rect2(702, 176, 234, 176)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2chfl"]
-atlas = ExtResource("9_tex")
-region = Rect2(936, 176, 234, 176)
-filter_clip = true
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_7my8f"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4pqkr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ge0bu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_yxs0t")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p7uib")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e42y5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tnjcf")
-}],
-"loop": 0,
-"name": &"death",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y8y76")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_h7v5g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3hd06")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vlowa")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x1n2v")
-}],
-"loop": 0,
-"name": &"engulf",
-"speed": 9.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4j4pr")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d38xh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vrnp3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_gasvf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p5ddu")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_81c3s")
-}],
-"loop": 1,
-"name": &"float",
-"speed": 8.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_6oeud")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_osd0d")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_amjy2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_iatlp")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2chfl")
-}],
-"loop": 1,
-"name": &"fly",
-"speed": 10.0
-}]
+[ext_resource type="Script" path="res://entities/enemies/cloud/cloud_monster.gd" id="1_r"]
+[ext_resource type="Script" path="res://components/monster_sprite/monster_sprite.gd" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/mars/cloud/cloud_sheet.png" id="9_tex"]
+[ext_resource type="Script" path="res://components/health/health_component.gd" id="3_r"]
+[ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(150, 110)
 
-[node name="CloudMonster" type="Node2D" unique_id=1658291665]
+[node name="CloudMonster" type="Node2D"]
 script = ExtResource("1_r")
 
-[node name="Visual" type="AnimatedSprite2D" parent="." unique_id=1572631860]
-texture_filter = 2
-sprite_frames = SubResource("SpriteFrames_7my8f")
-animation = &"float"
+[node name="Visual" type="AnimatedSprite2D" parent="."]
 script = ExtResource("2_r")
 sheet = ExtResource("9_tex")
 preset = 1
 
-[node name="HealthComponent" type="Node" parent="." unique_id=995033864]
+[node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("3_r")
 max_health = 4
 
-[node name="Hurtbox" type="Area2D" parent="." unique_id=1353152286 node_paths=PackedStringArray("health")]
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("health")]
 collision_layer = 4
 collision_mask = 0
 monitoring = false
 script = ExtResource("4_r")
 health = NodePath("../HealthComponent")
-only_tags = Array[StringName]([&"laser", &"sword"])
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=727339071]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 shape = SubResource("RectangleShape2D_1")
 
-[node name="BodyArea" type="Area2D" parent="." unique_id=1711102947]
+[node name="BodyArea" type="Area2D" parent="."]
 collision_layer = 0
 collision_mask = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea" unique_id=371311050]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyArea"]
 shape = SubResource("RectangleShape2D_1")

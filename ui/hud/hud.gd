@@ -14,6 +14,8 @@ extends CanvasLayer
 @onready var _banner_subtitle: Label = %BannerSubtitle
 
 var _player: PlayerShip
+var _bars: StatusBars
+var _max_lives: int = 3
 var _toast_left: float = 0.0
 var _ammo_count: int = 0
 var _ammo_capacity: int = 0
@@ -27,6 +29,13 @@ func _ready() -> void:
 	EventBus.toast_requested.connect(toast)
 	_toast.text = ""
 	hide_banner()
+	# Barras novas (arte futurista) no lugar dos textos de vidas/tiros + botões de pausa/config/sair.
+	_lives.visible = false
+	_ammo.visible = false
+	_bars = StatusBars.new()
+	_bars.position = Vector2(40, 90)
+	add_child(_bars)
+	add_child(GameButtons.new())
 
 
 func _process(delta: float) -> void:
@@ -36,14 +45,17 @@ func _process(delta: float) -> void:
 			_toast.text = ""
 	# A recarga muda a cada quadro, então lemos o progresso daqui.
 	if _player != null and _player.cannon.is_reloading:
+		_bars.set_reload(_player.cannon.reload_progress)
 		_ammo.text = "RECARREGANDO %d%%" % roundi(_player.cannon.reload_progress * 100.0)
 	else:
+		_bars.set_reload(-1.0)
 		_ammo.text = "TIROS %d/%d" % [_ammo_count, _ammo_capacity]
 
 
 ## Liga o HUD à nave: ouve vidas, munição e mísseis.
 func bind_player(player: PlayerShip) -> void:
 	_player = player
+	_max_lives = player.health.max_health
 	player.health.health_changed.connect(_on_lives_changed)
 	player.cannon.ammo_changed.connect(set_ammo)
 	player.missile_launcher.ammo_changed.connect(_on_missiles_changed)
@@ -61,10 +73,14 @@ func set_wave(number: int, total: int) -> void:
 
 
 func set_lives(value: int) -> void:
+	if _bars != null:
+		_bars.set_health(value, _max_lives)
 	_lives.text = "VIDAS %d" % value
 
 
 func set_ammo(ammo: int, capacity: int) -> void:
+	if _bars != null:
+		_bars.set_ammo(ammo, capacity)
 	_ammo_count = ammo
 	_ammo_capacity = capacity
 

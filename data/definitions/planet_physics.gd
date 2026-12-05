@@ -1,34 +1,62 @@
 class_name PlanetPhysics
 extends Resource
-## A física de UM planeta, em unidades do mundo real (metros, segundos).
-## O jogo converte para pixels com "pixels_per_meter".
+## Como o herói se move em UM planeta.
 ##
-## REGRA "fisicamente perfeita": o herói dá o MESMO impulso de pulo em qualquer
-## planeta. Só a gravidade muda. Logo, em Marte (g = 3,7 contra 9,81 da Terra)
-## o pulo fica 9,81 / 3,7 = 2,65 vezes mais alto e dura 2,65 vezes mais.
+## O herói é um só (PlayerPlatformer) e o JEITO de se mover é igual em todo planeta: aceleração, coyote time,
+## buffer de pulo, pulo variável, parede, dash e gancho seguem as mesmas regras. Só estes números mudam,
+## porque cada fase foi desenhada para a gravidade do seu planeta (Mercúrio e Marte flutuam; Vênus é pesado).
+## Valores em pixels. Os padrões abaixo são os de Vênus.
+##
+## Arquivos: data/physics/mercury_physics.tres, venus_physics.tres, mars_physics.tres.
+## Cada fase põe o seu no campo "physics" do PlayerPlatformer (Inspector).
 
-@export var planet_name: String = "Marte"
-@export var gravity: float = 3.7                  # m/s²  (Marte = Mercúrio)
-@export var earth_gravity: float = 9.81           # m/s²  (referência)
-@export var pixels_per_meter: float = 50.0        # herói de 1,8 m = 90 px
-@export var earth_jump_height: float = 1.8        # m  (quanto ele pularia na Terra)
-@export var walk_speed: float = 6.4               # m/s
+@export var planet_name: String = "Vênus"
+
+@export_group("Gravidade e pulo")
+@export var gravity: float = 2600.0                ## px/s² (subida)
+@export var fall_gravity_multiplier: float = 1.5   ## gravidade na descida = gravity × isto (1 = igual à subida)
+@export var max_fall_speed: float = 1400.0         ## px/s
+@export var jump_height: float = 196.0             ## px que o pulo sobe segurando o botão
+@export var air_jump_height: float = 166.0         ## px do pulo duplo (melhoria "double_jump")
+
+@export_group("Corrida")
+@export var run_speed: float = 540.0               ## px/s
+
+@export_group("Queda")
+@export var fall_damage_speed: float = 0.0         ## velocidade de pouso que machuca (px/s); 0 = sem dano de queda
+@export var fall_damage: int = 1
+
+@export_group("Sobrevivência (Marte)")
+## Com regras, o herói ganha um SurvivalManager (traje, frio, agachar, sufocar). Vazio = sem sobrevivência.
+@export var survival_rules: SurvivalRules
+@export var survival_breach_smoke: PackedScene     ## fumaça ao romper o traje
+
+@export_group("Habilidades")
+## Melhorias que a fase precisa e que o planeta já entrega (ficam salvas, como as achadas no mapa).
+## Ex.: Vênus foi desenhada com pulo duplo e dash.
+@export var granted_upgrades: PackedStringArray = PackedStringArray()
 
 
 func gravity_px() -> float:
-	return gravity * pixels_per_meter
+	return gravity
+
+
+func fall_gravity_px() -> float:
+	return gravity * fall_gravity_multiplier
 
 
 func walk_speed_px() -> float:
-	return walk_speed * pixels_per_meter
+	return run_speed
 
 
-## Velocidade de decolagem (px/s). Vem da altura de pulo na TERRA: v = raiz(2 * g * h).
+## Velocidade de decolagem (px/s) para subir jump_height: v = raiz(2 · g · h).
 func jump_velocity_px() -> float:
-	return sqrt(2.0 * earth_gravity * earth_jump_height) * pixels_per_meter
+	return sqrt(2.0 * gravity * jump_height)
 
 
-## Altura máxima do pulo neste planeta, em pixels (informativo).
+func air_jump_velocity_px() -> float:
+	return sqrt(2.0 * gravity * air_jump_height)
+
+
 func jump_height_px() -> float:
-	var v := jump_velocity_px()
-	return v * v / (2.0 * gravity_px())
+	return jump_height

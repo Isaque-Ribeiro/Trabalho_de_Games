@@ -1,41 +1,13 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="1_r"]
 
-[sub_resource type="Gradient" id="Gradient_1"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 0.85, 0.5, 0.75, 1, 0.85, 0.5, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_1"]
-gradient = SubResource("Gradient_1")
-width = 128
-height = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1"]
-blend_mode = 1
 
 [node name="HookAnchor" type="Node2D" groups=["hook_anchors"]]
-z_index = 3
-
-[node name="Glow" type="Sprite2D" parent="."]
-material = SubResource("CanvasItemMaterial_1")
-position = Vector2(0, -10)
-scale = Vector2(2.4, 2.4)
-texture = SubResource("GradientTexture2D_1")
-
-[node name="Stalk" type="Node2D" parent="."]
-script = ExtResource("1_r")
-points = PackedVector2Array(-12, -130, 12, -130, 9, -30, -9, -30)
-fill_color = Color(0.62, 0.45, 0.34, 1)
-outline_color = Color(0.2, 0.1, 0.07, 1)
-outline_width = 3.0
 
 [node name="Visual" type="Node2D" parent="."]
 script = ExtResource("1_r")
 points = PackedVector2Array(-30, 0, -34, -18, -14, -34, 16, -34, 34, -16, 28, 6, 0, 14)
-fill_color = Color(0.88, 0.72, 0.55, 1)
-outline_color = Color(0.2, 0.1, 0.07, 1)
-outline_width = 4.0
+fill_color = Color(0.45, 0.4, 0.42, 1)
+outline_color = Color(0.15, 0.12, 0.12, 1)
+outline_width = 4

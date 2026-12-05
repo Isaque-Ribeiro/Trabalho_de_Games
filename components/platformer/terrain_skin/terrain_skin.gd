@@ -10,7 +10,8 @@ extends Node2D
 ##
 ## Para a artista: troque as 3 texturas (Inspector) ou apague este nó e ponha um Sprite2D chamado "Visual".
 
-const DIR := "res://assets/environments/mars/platforms/"
+## Pasta com rock_body.png, sand_cap.png e rock_fringe.png (padrão = Marte). Outro planeta: troque no Inspector.
+@export_dir var skin_dir: String = "res://assets/environments/mars/platforms"
 
 @export var body_texture: Texture2D
 @export var cap_texture: Texture2D
@@ -36,11 +37,11 @@ const DIR := "res://assets/environments/mars/platforms/"
 func _ready() -> void:
 	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	if body_texture == null:
-		body_texture = load(DIR + "rock_body.png") as Texture2D
+		body_texture = load(skin_dir.path_join("rock_body.png")) as Texture2D
 	if cap_texture == null:
-		cap_texture = load(DIR + "sand_cap.png") as Texture2D
+		cap_texture = load(skin_dir.path_join("sand_cap.png")) as Texture2D
 	if fringe_texture == null:
-		fringe_texture = load(DIR + "rock_fringe.png") as Texture2D
+		fringe_texture = load(skin_dir.path_join("rock_fringe.png")) as Texture2D
 	queue_redraw()
 
 

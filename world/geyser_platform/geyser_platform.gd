@@ -13,7 +13,7 @@ enum State { UP, WARN, FALLING, GONE, RISING }
 @export var phase: float = 0.0          # adianta o ciclo em N segundos
 @export var fall_depth: float = 700.0
 @export var fall_speed: float = 900.0
-@export var rise_speed: float = 700.0
+@export var rise_speed: float = 350.0    # mais devagar e freando perto do topo (antes 700 jogava o herói para o alto)
 
 @onready var _shape: CollisionShape2D = $CollisionShape2D
 @onready var _visual: Node2D = $Visual
@@ -57,7 +57,7 @@ func _step(delta: float) -> void:
 			if _t >= gone_time:
 				_enter(State.RISING)
 		State.RISING:
-			_offset -= rise_speed * delta
+			_offset -= rise_speed * clampf(_offset / 160.0, 0.3, 1.0) * delta   # freia nos últimos 160 px
 			if _offset <= 0.0:
 				_offset = 0.0
 				_enter(State.UP)

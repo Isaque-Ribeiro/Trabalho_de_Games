@@ -1,8 +1,13 @@
-[gd_scene format=3 uid="uid://cd7y5uw3x7tui"]
+[gd_scene format=3 uid="uid://bms7thug5yrvd"]
 
-[ext_resource type="Script" uid="uid://cnuteu40jsejq" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://by4qnepmiyaee" path="res://ui/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" uid="uid://ra7i3kb4lmmv" path="res://assets/ui/backgrounds/menu_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://isti0s4mx0x6" path="res://assets/ui/buttons/btn_jogar.png" id="3_jogar"]
+[ext_resource type="Texture2D" uid="uid://b1uhmw5m3rd32" path="res://assets/ui/buttons/btn_creditos.png" id="4_creditos"]
+[ext_resource type="Texture2D" uid="uid://oqf1c4uxm8mn" path="res://assets/ui/buttons/btn_sair.png" id="5_sair"]
+[ext_resource type="Texture2D" uid="uid://bny5q6cunnbu8" path="res://assets/ui/buttons/btn_config.png" id="6_config"]
 
-[node name="MainMenu" type="Control" unique_id=1904343681]
+[node name="MainMenu" type="Control" unique_id=1654511909]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,41 +16,62 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Center" type="CenterContainer" parent="." unique_id=750974040]
+[node name="Background" type="TextureRect" parent="." unique_id=1768833585]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1953634721]
-layout_mode = 2
-theme_override_constants/separation = 24
+[node name="Jogar" type="TextureButton" parent="." unique_id=686417378]
+layout_mode = 0
+offset_left = 1419.0
+offset_top = 665.0
+offset_right = 1811.0
+offset_bottom = 776.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_jogar")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Title" type="Label" parent="Center/VBox" unique_id=318923749]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.55, 0.85, 1, 1)
-theme_override_font_sizes/font_size = 150
-text = "INVASORES"
-horizontal_alignment = 1
+[node name="Creditos" type="TextureButton" parent="." unique_id=1482322940]
+layout_mode = 0
+offset_left = 1419.0
+offset_top = 787.0
+offset_right = 1812.0
+offset_bottom = 881.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("4_creditos")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Start" type="Label" parent="Center/VBox" unique_id=1411567105]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "ENTER para jogar    -    ESC para sair"
-horizontal_alignment = 1
+[node name="Sair" type="TextureButton" parent="." unique_id=524026818]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 924.0
+offset_right = 158.0
+offset_bottom = 1003.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("5_sair")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="Help" type="Label" parent="Center/VBox" unique_id=293227584]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.62, 0.72, 1)
-theme_override_font_sizes/font_size = 30
-text = "SETAS / A D  mover      ESPAÇO  atirar      M  míssil      R  recarregar      P  pausar"
-horizontal_alignment = 1
-
-[node name="DebugHelp" type="Label" parent="Center/VBox" unique_id=1239990597]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.45, 0.5, 0.6, 1)
-theme_override_font_sizes/font_size = 26
-text = "TESTE:  1 / 2 / 3  =  ir direto para a fase 1 / 2 / 3 (Marte)"
-horizontal_alignment = 1
+[node name="Config" type="TextureButton" parent="." unique_id=1377779982]
+layout_mode = 0
+offset_left = 167.0
+offset_top = 925.0
+offset_right = 263.0
+offset_bottom = 1001.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_config")
+ignore_texture_size = true
+stretch_mode = 0

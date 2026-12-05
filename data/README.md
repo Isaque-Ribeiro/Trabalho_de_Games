@@ -1,15 +1,17 @@
 # data/
-Números do jogo fora do código (era o `consts.py`). Três tipos de **Resource**:
+Números do jogo fora do código (era o `consts.py`).
+- `definitions/` = o **formato** dos dados (scripts `Resource` com `class_name`).
+- Demais subpastas = os **valores** (`.tres`).
+- `campaign.gd` = ordem das fases (= ordem dos planetas na seleção). `cutscenes.gd` = roteiro das cutscenes.
 
-| Script | O que descreve | Arquivos `.tres` |
+| Script (`definitions/`) | O que descreve | Arquivos `.tres` |
 |---|---|---|
 | `enemy_data.gd` | HP, pontos, tamanho do inimigo | `enemies/triangle.tres` |
 | `weapon_data.gd` | pente, recarga, cooldown, projétil | `weapons/ship_cannon.tres`, `ship_missile.tres`, `laser_gun.tres` |
 | `wave_plan.gd` | ondas, formação, velocidade, tiro inimigo | `waves/level_01_waves.tres`, `level_02_waves.tres` |
-| `level_data.gd` | nome e cena de uma fase | `levels/level_01.tres`, `level_02.tres`, `level_03.tres` (Marte) |
-| `planet_physics.gd` | gravidade, pulo e velocidade do herói num planeta | `physics/mars_physics.tres` |
-
-`campaign.gd` lista a ordem das fases.
+| `level_data.gd` | nome e cena de uma fase | `levels/level_01.tres` ... `level_03.tres` |
+| `planet_physics.gd` | como o herói se move num planeta (gravidade, pulo, corrida, queda, sobrevivência, melhorias entregues) | `physics/mercury_physics.tres`, `venus_physics.tres`, `mars_physics.tres` |
+| `survival_rules.gd` | traje, frio, agachar, sufocar (Marte) | `physics/mars_survival.tres` |
 
 ## Mexendo nos números
 Dê duplo clique em um `.tres` e edite no Inspector. Ex.: `max_hp` do triângulo para 2; `capacity` do canhão para 20.
@@ -23,13 +25,4 @@ Dê duplo clique em um `.tres` e edite no Inspector. Ex.: `max_hp` do triângulo
 ## Para escalar
 Novo inimigo = novo `EnemyData` + (se o visual mudar) nova cena de inimigo.
 Nova arma = novo `WeaponData` + nova cena de projétil.
-
-## Física de planeta (`PlanetPhysics`)
-O herói dá o MESMO impulso de pulo em qualquer planeta; só a gravidade muda.
-Marte: g = 3,7 m/s² (Terra = 9,81) -> pulo 2,65x mais alto: **238 px (2,65 alturas do herói)**; tempo no ar 3,2 s.
-Para outro planeta, duplique `mars_physics.tres` e mude `gravity`.
-Se o pulo parecer exagerado: reduza `earth_jump_height` (altura de pulo na Terra) ou `pixels_per_meter`.
-
-## Regras de sobrevivência (`SurvivalRules`)
-`physics/mars_survival.tres`: freeze_time 30, storm_duration_factor 5 (=150 s), suit_ground_limit 15, crouch_required 5, crouch_interval 75, crouch_grace 20, suffocation_limit 8.
-Tudo ajustável no Inspector. (Tempo do aviso de agachar: ajuste `crouch_interval` conforme a duração real da fase.)
+Novo tipo de dado configurável = script em `definitions/` + instâncias `.tres` em `data/<categoria>/`.

@@ -42,7 +42,7 @@ func _physics_process(delta: float) -> void:
 
 	var engulfing := false
 	for body in _body_area.get_overlapping_bodies():
-		if body is PlayerPlatformer:
+		if body is PlayerPlatformer and (body as PlayerPlatformer).survival != null:
 			(body as PlayerPlatformer).survival.suffocate(delta)
 			engulfing = true
 	_update_anim(to_hero, engulfing)

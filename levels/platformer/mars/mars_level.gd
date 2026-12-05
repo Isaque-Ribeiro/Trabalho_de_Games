@@ -1,7 +1,7 @@
 class_name MarsLevel
-extends PlatformerLevel
-## Fase de Marte. Só acrescenta ao PlatformerLevel o ENCERRAMENTO COM CHEFE:
-## sair da caverna (LevelExit) agora dispara o BossEncounter; o fim de fase de sempre (clarear até o
+extends MarsBaseLevel
+## Fase de Marte. Só acrescenta ao MarsBaseLevel o ENCERRAMENTO COM CHEFE:
+## sair da caverna (CaveExit) agora dispara o BossEncounter; o fim de fase de sempre (clarear até o
 ## branco e complete_level) roda quando o chefe é derrotado (finish_after_boss).
 ## Sem nó "BossEncounter" na cena, o comportamento é o antigo.
 

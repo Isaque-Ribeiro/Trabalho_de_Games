@@ -8,5 +8,5 @@ EndScreen (Control)           Full Rect | end_screen.gd
       ├─ %TitleLabel (Label)       fonte 130   (Access as Unique Name)
       └─ %SubtitleLabel (Label)    fonte 40
 ```
-ENTER chama `SceneManager.confirm_end()`: derrota = tenta a mesma fase de novo; vitória = reinicia o jogo. ESC volta ao menu. Ignora eco de tecla segurada (senão o ESPAÇO
+ENTER reinicia a campanha, ESC volta ao menu. Ignora eco de tecla segurada (senão o ESPAÇO
 que você segurava no jogo reiniciava instantaneamente).

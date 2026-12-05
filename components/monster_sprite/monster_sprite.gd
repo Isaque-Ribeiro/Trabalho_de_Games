@@ -8,7 +8,7 @@ extends AnimatedSprite2D
 ## Para tocar uma animação: play_anim(&"nome").  Os números abaixo (fps, quadros) são o lugar de ajustar o ritmo.
 ## IMPORTANTE: os PNGs já estão no tamanho do jogo; mantenha scale = 1 (os scripts reescrevem scale).
 
-enum Preset { MUD, CLOUD, SPIDER, GOLEM }
+enum Preset { MUD, CLOUD, SPIDER }
 
 @export var sheet: Texture2D:
 	set(value):
@@ -46,21 +46,13 @@ const DEFS := {
 		},
 	},
 	2: {  # SPIDER (aranha de gelo) - 6 colunas x 4 linhas
-		"cell": Vector2i(160, 100), "cols": 6, "feet": 99,   # folha reempacotada: 160x100 por quadro
+		"cell": Vector2i(120, 100), "cols": 6, "feet": 99,
 		"anims": {
 			&"idle":   [[6, 7, 8, 9, 10, 11], 6.0, true],
 			&"walk":   [[6, 7, 8, 9, 10, 11], 13.0, true],
 			&"attack": [[12, 13, 14, 15], 14.0, false],
 			&"death":  [[18, 19, 20, 21, 22, 23], 10.0, false],
 			&"spawn":  [[2, 3, 4, 5], 10.0, false],
-		},
-	},
-	3: {  # GOLEM (golem de areia, pixel art) - 4 colunas x 3 linhas, célula 400x260, pés na linha 236
-		"cell": Vector2i(400, 260), "cols": 4, "feet": 236, "nearest": true,
-		"anims": {
-			&"idle":   [[0, 1, 2, 3, 2, 1], 5.0, true],      # linha 1: parado (respira)
-			&"windup": [[4, 5, 6, 7], 4.0, false],           # linha 2: abre a boca (o golem ajusta a velocidade ao windup_time)
-			&"fire":   [[8, 9, 10, 11], 9.0, true],          # linha 3: boca escancarada enquanto cospe
 		},
 	},
 }
@@ -75,7 +67,6 @@ func _build() -> void:
 	if sheet == null:
 		return
 	var def: Dictionary = DEFS[int(preset)]
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if def.get("nearest", false) else CanvasItem.TEXTURE_FILTER_LINEAR
 	var cell: Vector2i = def["cell"]
 	var cols: int = def["cols"]
 	var frames := SpriteFrames.new()

@@ -1,31 +1,36 @@
-[gd_scene format=3 uid="uid://qe45hiuxnyf5"]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="Script" uid="uid://brsb4mmyotvhq" path="res://levels/platformer/platformer_level.gd" id="1_lvl"]
+[ext_resource type="Script" path="res://levels/platformer/platformer_level.gd" id="1_lvl"]
 [ext_resource type="PackedScene" path="res://entities/players/platformer/player_platformer.tscn" id="2_hero"]
-[ext_resource type="Script" uid="uid://dbols4cht67cf" path="res://components/platformer/screen_lock/screen_lock.gd" id="3_lock"]
-[ext_resource type="PackedScene" path="res://ui/platformer_hud/platformer_hud.tscn" id="4_hud"]
-[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="5_pause"]
-[ext_resource type="PackedScene" path="res://ui/screen_overlays/screen_overlays.tscn" id="6_ov"]
-[ext_resource type="PackedScene" path="res://effects/effects_spawner/effects_spawner.tscn" id="7_fx"]
+[ext_resource type="Script" path="res://components/shape_visual/shape_visual.gd" id="3_vis"]
+[ext_resource type="PackedScene" path="res://ui/pause_menu/pause_menu.tscn" id="4_pause"]
+[ext_resource type="Resource" path="res://data/physics/venus_physics.tres" id="90_phys"]
 
-[node name="PlatformerLevel" type="Node2D" unique_id=1569331195]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(4000, 60)
+
+[node name="PlatformerLevel" type="Node2D"]
 script = ExtResource("1_lvl")
 
-[node name="Projectiles" type="Node2D" parent="." unique_id=396535932 groups=["projectile_container"]]
+[node name="Projectiles" type="Node2D" parent="." groups=["projectile_container"]]
 
-[node name="PlayerPlatformer" parent="." unique_id=1023376598 instance=ExtResource("2_hero")]
-position = Vector2(300, 880)
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(960, 1050)
+collision_layer = 1
+collision_mask = 0
 
-[node name="ScreenLock" type="Camera2D" parent="." unique_id=594376630 node_paths=PackedStringArray("target")]
-position_smoothing_enabled = true
-position_smoothing_speed = 6.0
-script = ExtResource("3_lock")
-target = NodePath("../PlayerPlatformer")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
 
-[node name="ScreenOverlays" parent="." unique_id=1166631761 instance=ExtResource("6_ov")]
+[node name="Visual" type="Node2D" parent="Floor"]
+script = ExtResource("3_vis")
+points = PackedVector2Array(-2000, -30, 2000, -30, 2000, 30, -2000, 30)
+fill_color = Color(0.1, 0.13, 0.17, 1)
+outline_color = Color(0.5, 0.6, 0.65, 1)
+outline_width = 4.0
 
-[node name="EffectsSpawner" parent="." unique_id=786119055 instance=ExtResource("7_fx")]
+[node name="PlayerPlatformer" parent="." instance=ExtResource("2_hero")]
+physics = ExtResource("90_phys")
+position = Vector2(300, 940)
 
-[node name="Hud" parent="." unique_id=9524177 instance=ExtResource("4_hud")]
-
-[node name="PauseMenu" parent="." unique_id=774455560 instance=ExtResource("5_pause")]
+[node name="PauseMenu" parent="." instance=ExtResource("4_pause")]

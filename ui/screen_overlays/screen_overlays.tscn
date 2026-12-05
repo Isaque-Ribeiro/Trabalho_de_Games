@@ -1,64 +1,6 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=2 format=3]
 
 [ext_resource type="Script" path="res://ui/screen_overlays/screen_overlays.gd" id="1_ov"]
-
-[sub_resource type="Gradient" id="G_streak"]
-offsets = PackedFloat32Array(0, 0.55, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="T_streak"]
-gradient = SubResource("G_streak")
-width = 64
-height = 6
-fill_from = Vector2(0, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="G_dot"]
-offsets = PackedFloat32Array(0, 1)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="T_dot"]
-gradient = SubResource("G_dot")
-width = 32
-height = 32
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="G_puff"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(1, 1, 1, 0.9, 1, 1, 1, 0.35, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture2D" id="T_puff"]
-gradient = SubResource("G_puff")
-width = 128
-height = 128
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1, 0.5)
-
-[sub_resource type="Gradient" id="G_haze"]
-offsets = PackedFloat32Array(0, 0.5, 1)
-colors = PackedColorArray(0.55, 0.22, 0.08, 0.0, 0.55, 0.22, 0.08, 0.18, 0.5, 0.2, 0.07, 0.62)
-
-[sub_resource type="GradientTexture2D" id="T_haze"]
-gradient = SubResource("G_haze")
-width = 4
-height = 256
-fill_from = Vector2(0, 0)
-fill_to = Vector2(0, 1)
-
-[sub_resource type="Gradient" id="G_vig"]
-offsets = PackedFloat32Array(0, 0.55, 1)
-colors = PackedColorArray(0.35, 0.1, 0.02, 0, 0.35, 0.1, 0.02, 0.12, 0.22, 0.05, 0.01, 0.7)
-
-[sub_resource type="GradientTexture2D" id="T_vig"]
-gradient = SubResource("G_vig")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-fill_to = Vector2(1.05, 0.5)
 
 [node name="ScreenOverlays" type="CanvasLayer"]
 layer = 4
@@ -84,97 +26,22 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.42, 0.14, 0.04, 0)
 
-[node name="StormFX" type="Control" parent="Root"]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Haze" type="TextureRect" parent="Root/StormFX"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("T_haze")
-expand_mode = 1
-stretch_mode = 0
-
-[node name="Vignette" type="TextureRect" parent="Root/StormFX"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = SubResource("T_vig")
-expand_mode = 1
-stretch_mode = 0
-
-[node name="SandPuffs" type="CPUParticles2D" parent="Root"]
-unique_name_in_owner = true
-position = Vector2(-400, 540)
-emitting = false
-amount = 12
-lifetime = 5.0
-preprocess = 5.0
-texture = SubResource("T_puff")
-emission_shape = 3
-emission_rect_extents = Vector2(10, 620)
-direction = Vector2(1, 0.05)
-spread = 14.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 380.0
-initial_velocity_max = 620.0
-scale_amount_min = 5.0
-scale_amount_max = 10.0
-color = Color(0.86, 0.55, 0.32, 0.16)
-
-[node name="SandFine" type="CPUParticles2D" parent="Root"]
+[node name="SandStreaks" type="CPUParticles2D" parent="Root"]
 unique_name_in_owner = true
 position = Vector2(-60, 540)
 emitting = false
-amount = 320
-lifetime = 1.7
-preprocess = 1.7
-texture = SubResource("T_dot")
+amount = 120
+lifetime = 2.2
 emission_shape = 3
-emission_rect_extents = Vector2(10, 620)
-direction = Vector2(1, 0.04)
-spread = 11.0
-gravity = Vector2(0, 45)
-initial_velocity_min = 1100.0
-initial_velocity_max = 2100.0
-scale_amount_min = 0.12
-scale_amount_max = 0.42
-color = Color(0.96, 0.76, 0.5, 0.5)
-
-[node name="SandStreaks" type="CPUParticles2D" parent="Root"]
-unique_name_in_owner = true
-position = Vector2(-120, 540)
-emitting = false
-amount = 90
-lifetime = 1.4
-preprocess = 1.4
-texture = SubResource("T_streak")
-emission_shape = 3
-emission_rect_extents = Vector2(10, 620)
-direction = Vector2(1, 0.03)
-spread = 7.0
+emission_rect_extents = Vector2(10, 600)
+direction = Vector2(1, 0)
+spread = 8.0
 gravity = Vector2(0, 0)
-initial_velocity_min = 1500.0
-initial_velocity_max = 2600.0
-scale_amount_min = 0.8
-scale_amount_max = 2.6
-color = Color(0.92, 0.66, 0.42, 0.42)
+initial_velocity_min = 900.0
+initial_velocity_max = 1500.0
+scale_amount_min = 3.0
+scale_amount_max = 9.0
+color = Color(0.9, 0.65, 0.4, 0.55)
 
 [node name="ColdTint" type="ColorRect" parent="Root"]
 unique_name_in_owner = true

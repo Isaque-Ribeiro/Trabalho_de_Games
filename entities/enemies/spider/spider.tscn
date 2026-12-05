@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://entities/enemies/spider/spider.gd" id="1_r"]
 [ext_resource type="Script" path="res://components/monster_sprite/monster_sprite.gd" id="2_r"]
-[ext_resource type="Texture2D" path="res://assets/characters/monsters/spider/spider_sheet.png" id="9_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/enemies/mars/spider/spider_sheet.png" id="9_tex"]
 [ext_resource type="Script" path="res://components/health/health_component.gd" id="3_r"]
 [ext_resource type="Script" path="res://components/hurtbox/hurtbox.gd" id="4_r"]
 
@@ -36,7 +36,6 @@ collision_mask = 0
 monitoring = false
 script = ExtResource("4_r")
 health = NodePath("../HealthComponent")
-only_tags = Array[StringName]([&"low"])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
 position = Vector2(0, -20)

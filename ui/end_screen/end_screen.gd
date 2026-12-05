@@ -15,6 +15,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return      # ignora a tecla ESPAÇO ainda "segurada" do jogo
 	if event.is_action_pressed(&"ui_accept"):
-		SceneManager.confirm_end()
+		SceneManager.retry_current()
 	elif event.is_action_pressed(&"ui_cancel"):
-		SceneManager.go_to_menu()
+		SceneManager.go_to_level_select()

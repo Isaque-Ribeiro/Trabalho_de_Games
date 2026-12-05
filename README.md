@@ -1,284 +1,43 @@
-# Re-Source
-(nave e plataforma)
+# RE:SOURCE (Godot 4.7.2) - projeto unificado
 
-### Se aparecerem erros vermelhos na primeira abertura
-- `Could not find type "Enemy"` (ou outro nome): é o cache de classes ainda sendo criado.
-  Use **Project > Reload Current Project**. Costuma resolver tudo.
-- Erro em uma cena `.tscn` específica: abra o README da pasta dela. Cada um traz a árvore de nós
-  e o passo a passo para remontar a cena no editor.
+Projeto que reúne as fases dos três planetas. Base = branch de Vênus no padrão de pastas de Marte; a fase de plataforma de
+Mercúrio entrou na Etapa 3 e a de Marte na Etapa 4. Planetas: Mercúrio → Vênus → Marte (cada um libera o próximo; F9 na seleção libera todos).
+**Antes de mexer, leia `docs/ARCHITECTURE.md` (onde fica cada coisa) e `docs/MIGRATION.md` (o que mudou de lugar).**
 
-## Arquitetura de pastas
-Cada pasta reúne a cena (`.tscn`), o script (`.gd`) e o `README.md`.
-Regras de organização e de dependência entre pastas: **`docs/ARCHITECTURE.md`**.
 
-```
-res://
-├─ README.md
-├─ assets/   ← arte final (a artista usa)
-│  ├─ characters/   ← sprite sheets de personagens
-│  │  └─ monsters/
-│  │     ├─ cloud/
-│  │     ├─ mud/
-│  │     ├─ spider/
-│  │     └─ monster_meta.json
-│  ├─ environments/   ← cenários por planeta (backgrounds, plataformas, efeitos)
-│  │  └─ mars/
-│  │     ├─ backgrounds/
-│  │     ├─ effects/
-│  │     ├─ layers/
-│  │     └─ platforms/
-│  └─ README.md
-├─ components/   ← blocos reutilizáveis (vida, dano, arma, visual) + components/platformer
-│  ├─ health/
-│  │  ├─ README.md
-│  │  └─ health_component.gd
-│  ├─ hurtbox/
-│  │  ├─ README.md
-│  │  └─ hurtbox.gd
-│  ├─ kill_zone/   ← morte instantânea (buracos)
-│  │  ├─ README.md
-│  │  └─ kill_zone.gd
-│  ├─ monster_sprite/
-│  │  ├─ README.md
-│  │  └─ monster_sprite.gd
-│  ├─ platformer/   ← blocos exclusivos de fases de plataforma (câmera, zonas, sobrevivência, tempestade)
-│  │  ├─ floor_zone/   ← região de um piso (+ vento nas bordas)
-│  │  │  ├─ README.md
-│  │  │  └─ floor_zone.gd
-│  │  ├─ safe_fall_zone/
-│  │  │  ├─ README.md
-│  │  │  └─ safe_fall_zone.gd
-│  │  ├─ screen_lock/   ← câmera presa ao piso + vento nos limites
-│  │  │  ├─ README.md
-│  │  │  └─ screen_lock.gd
-│  │  ├─ storm/
-│  │  │  ├─ README.md
-│  │  │  └─ storm_controller.gd
-│  │  ├─ survival/
-│  │  │  ├─ README.md
-│  │  │  └─ survival_manager.gd
-│  │  └─ terrain_skin/
-│  │     ├─ README.md
-│  │     └─ terrain_skin.gd
-│  ├─ shape_visual/   ← visual provisório em polígono
-│  │  ├─ README.md
-│  │  └─ shape_visual.gd
-│  └─ weapon/
-│     ├─ README.md
-│     └─ weapon_component.gd
-├─ core/   ← autoloads: serviços globais (sem cenas)
-│  ├─ controls/
-│  │  ├─ README.md
-│  │  └─ controls.gd
-│  ├─ event_bus/
-│  │  ├─ README.md
-│  │  └─ event_bus.gd
-│  ├─ game_state/
-│  │  ├─ README.md
-│  │  └─ game_state.gd
-│  └─ scene_manager/
-│     ├─ README.md
-│     └─ scene_manager.gd
-├─ data/   ← números do jogo (Resources .tres) e a ordem das fases
-│  ├─ definitions/   ← "formas" dos dados: scripts Resource (WavePlan, WeaponData, ...)
-│  │  ├─ enemy_data.gd
-│  │  ├─ level_data.gd
-│  │  ├─ planet_physics.gd
-│  │  ├─ survival_rules.gd
-│  │  ├─ wave_plan.gd
-│  │  └─ weapon_data.gd
-│  ├─ enemies/
-│  │  └─ triangle.tres
-│  ├─ levels/   ← fases (base + shooter + platformer)
-│  │  ├─ level_01.tres
-│  │  ├─ level_02.tres
-│  │  └─ level_03.tres
-│  ├─ physics/
-│  │  ├─ mars_physics.tres
-│  │  └─ mars_survival.tres
-│  ├─ waves/
-│  │  ├─ level_01_waves.tres
-│  │  └─ level_02_waves.tres
-│  ├─ weapons/
-│  │  ├─ laser_gun.tres
-│  │  ├─ ship_cannon.tres
-│  │  └─ ship_missile.tres
-│  ├─ README.md
-│  └─ campaign.gd
-├─ debug/   ← atalhos de teste (remover no final)
-│  ├─ README.md
-│  └─ mars_debug.gd
-├─ docs/   ← documentação de arquitetura
-│  ├─ ARCHITECTURE.md
-│  └─ MIGRATION.md
-├─ effects/   ← efeitos visuais
-│  ├─ effects_spawner/
-│  │  ├─ README.md
-│  │  ├─ effects_spawner.gd
-│  │  └─ effects_spawner.tscn
-│  ├─ explosion/
-│  │  ├─ README.md
-│  │  ├─ explosion.gd
-│  │  ├─ explosion_enemy.tscn
-│  │  └─ explosion_player.tscn
-│  ├─ red_smoke/
-│  │  ├─ README.md
-│  │  └─ red_smoke.tscn
-│  ├─ sand_burst/   ← explosão de areia (partículas em código)
-│  │  ├─ README.md
-│  │  └─ sand_burst.gd
-│  └─ starfield/
-│     ├─ README.md
-│     └─ starfield.gd
-├─ entities/   ← personagens, monstros e projéteis
-│  ├─ bosses/   ← chefes (cada um é uma cena própria)
-│  │  └─ golem/
-│  │     ├─ README.md
-│  │     ├─ boss_golem.gd
-│  │     ├─ boss_golem.tscn
-│  │     ├─ boss_region.gd
-│  │     ├─ boss_sand_blade.gd
-│  │     └─ boss_sand_column.gd
-│  ├─ enemies/   ← inimigos comuns (triangle = nave; cloud/golem/mud/spider = Marte)
-│  │  ├─ cloud/
-│  │  │  ├─ README.md
-│  │  │  ├─ cloud_monster.gd
-│  │  │  └─ cloud_monster.tscn
-│  │  ├─ golem/
-│  │  │  ├─ README.md
-│  │  │  ├─ golem.gd
-│  │  │  ├─ golem.tscn
-│  │  │  ├─ sand_beam.gd
-│  │  │  ├─ sand_beam.tscn
-│  │  │  ├─ sand_blast.gd
-│  │  │  └─ sand_blast.tscn
-│  │  ├─ mud/
-│  │  │  ├─ README.md
-│  │  │  ├─ mud_monster.gd
-│  │  │  └─ mud_monster.tscn
-│  │  ├─ spider/
-│  │  │  ├─ README.md
-│  │  │  ├─ spider.gd
-│  │  │  └─ spider.tscn
-│  │  └─ triangle/
-│  │     ├─ README.md
-│  │     ├─ enemy.gd
-│  │     └─ enemy.tscn
-│  ├─ players/   ← o que o jogador controla (nave e astronauta)
-│  │  ├─ platformer/
-│  │  │  ├─ README.md
-│  │  │  ├─ player_platformer.gd
-│  │  │  └─ player_platformer.tscn
-│  │  └─ ship/
-│  │     ├─ README.md
-│  │     ├─ player_ship.gd
-│  │     └─ player_ship.tscn
-│  └─ projectiles/   ← projéteis compartilhados (nave e astronauta)
-│     ├─ README.md
-│     ├─ bullet.tscn
-│     ├─ enemy_bullet.tscn
-│     ├─ laser_bolt.tscn
-│     ├─ missile.tscn
-│     ├─ projectile.gd
-│     └─ spear_throw.tscn
-├─ levels/   ← fases (base + shooter + platformer)
-│  ├─ base/
-│  │  ├─ README.md
-│  │  └─ level_base.gd
-│  ├─ platformer/   ← plataforma (fase de teste + Marte)
-│  │  ├─ mars/   ← Fase 3 (caixa cinza)
-│  │  │  ├─ backdrop/   ← fundo em camadas da fase de Marte (parallax)
-│  │  │  │  ├─ README.md
-│  │  │  │  └─ mars_backdrop.gd
-│  │  │  ├─ README.md
-│  │  │  ├─ boss_encounter.gd
-│  │  │  ├─ mars_level.gd
-│  │  │  └─ mars_level.tscn
-│  │  ├─ README.md
-│  │  ├─ platformer_level.gd
-│  │  └─ platformer_level.tscn
-│  └─ shooter/   ← fases de nave
-│     ├─ level_01/
-│     │  └─ level_01.tscn
-│     ├─ level_02/
-│     │  └─ level_02.tscn
-│     ├─ README.md
-│     ├─ shooter_level.gd
-│     ├─ shooter_level.tscn
-│     └─ wave_manager.gd
-├─ ui/   ← interface (HUD, menus, overlays)
-│  ├─ end_screen/
-│  │  ├─ README.md
-│  │  ├─ end_screen.gd
-│  │  └─ end_screen.tscn
-│  ├─ hud/
-│  │  ├─ README.md
-│  │  ├─ hud.gd
-│  │  └─ hud.tscn
-│  ├─ main_menu/
-│  │  ├─ README.md
-│  │  ├─ main_menu.gd
-│  │  └─ main_menu.tscn
-│  ├─ pause_menu/
-│  │  ├─ README.md
-│  │  ├─ pause_menu.gd
-│  │  └─ pause_menu.tscn
-│  ├─ platformer_hud/
-│  │  ├─ README.md
-│  │  ├─ platformer_hud.gd
-│  │  └─ platformer_hud.tscn
-│  └─ screen_overlays/
-│     ├─ README.md
-│     ├─ screen_overlays.gd
-│     └─ screen_overlays.tscn
-├─ world/   ← objetos do mapa (plataformas, gêiseres, itens)
-│  ├─ breakable/
-│  │  ├─ README.md
-│  │  ├─ breakable_block.gd
-│  │  ├─ cracked_wall.tscn
-│  │  └─ stalactite.tscn
-│  ├─ crumble_platform/
-│  │  ├─ README.md
-│  │  ├─ collapse_floor.tscn
-│  │  ├─ crumble_platform.gd
-│  │  └─ crumble_platform.tscn
-│  ├─ damage_geyser/
-│  │  ├─ README.md
-│  │  ├─ damage_geyser.gd
-│  │  └─ damage_geyser.tscn
-│  ├─ geyser_platform/
-│  │  ├─ README.md
-│  │  ├─ geyser_platform.gd
-│  │  └─ geyser_platform.tscn
-│  ├─ hook/
-│  │  ├─ README.md
-│  │  └─ hook_anchor.tscn
-│  ├─ level_exit/
-│  │  ├─ README.md
-│  │  ├─ level_exit.gd
-│  │  └─ level_exit.tscn
-│  ├─ pickup/
-│  │  ├─ README.md
-│  │  ├─ hook_item.tscn
-│  │  ├─ pickup.gd
-│  │  └─ sword_item.tscn
-│  ├─ spider_geyser/
-│  │  ├─ README.md
-│  │  ├─ spider_geyser.gd
-│  │  └─ spider_geyser.tscn
-│  └─ zone_trigger/
-│     ├─ README.md
-│     └─ zone_trigger.gd
-├─ .gitattributes
-├─ .gitignore
-└─ project.godot
-```
+Port do jogo em Python/pygame para Godot, com a arquitetura pensada para várias fases
+(nave e plataforma). Visual provisório em polígonos; a arte final entra depois sem mexer na lógica.
 
-## Controles para a fase shooter
-Nave: setas ou A/D mover | ESPAÇO atirar (segurar) | M míssil | R recarregar | P ou ESC pausa
-Astronauta (Marte): ver `entities/player_platformer/README.md` (S agacha, Q gancho, I/U arremessa a lança, L estocada). Teste: tecla 3 no menu; atalhos F1-F11.
+## Como abrir
+1. Abra o `Godot_v4.7.2-stable_win64.exe` (a versão **padrão**, GDScript; não a .NET).
+2. No Project Manager: **Import** > escolha o arquivo `project.godot` desta pasta > **Import & Edit**.
+3. Aperte **F5** (rodar o projeto). A cena principal é o menu. ENTER inicia.
 
-## Regras shooter
+### Se aparecerem erros vermelhos na primeira abertura (ou depois de clonar / trocar de branch)
+Sintomas: vários `Failed to load script ... "Parse error"` (até em scripts simples, como `weapon_data.gd`) e, ao escolher
+um planeta, `Invalid access to property or key 'intro_cutscene' on a base object of type 'Nil'`.
+O jogo também mostra um aviso amarelo no topo da tela quando detecta isso.
+
+Causa: o cache do Godot (pasta `.godot/`) está apontando para scripts que mudaram de lugar, ou a cópia está desatualizada/misturada.
+1. Feche o Godot.
+2. No terminal, dentro da pasta do projeto:
+   ```
+   git checkout re-source
+   git pull
+   git status
+   ```
+   O `git status` deve estar limpo (sem "both modified" e sem arquivos soltos de outra branch; `git clean -n` lista os soltos).
+3. Apague a pasta **`.godot`** (o Godot recria; ela não vai para o git).
+4. Abra de novo no **Godot 4.7** e espere a importação terminar. Avisos de "invalid UID" na primeira importação são normais.
+
+Se ainda sobrar erro, o **primeiro** da aba Erros é a causa; o resto costuma ser efeito cascata.
+
+## Controles (mapa completo: `core/controls/README.md`)
+Nave: setas ou A/D mover | ESPAÇO atirar (segurar) | M míssil | R recarregar | ESC pausa
+Astronauta (o mesmo nos três planetas): A/D ou setas andar | ESPAÇO/W/↑ pular | S/↓ agachar/descer | J laser | K golpe | SHIFT dash | E gancho |
+L estocada | I/U arremessar lança | C/F/Q poderes | R recarregar | ESC pausa
+
+## Regras (as mesmas do Python)
 - Ondas de 5, 6, 7, 8, 9 e 10 naves. Cada nave aguenta 5 tiros.
 - Pente de 7 tiros, recarga automática ao esvaziar (ou R).
 - A cada 3 abates: +1 míssil (mata uma nave na hora).
@@ -286,6 +45,18 @@ Astronauta (Marte): ver `entities/player_platformer/README.md` (S agacha, Q ganc
 - Vencer a onda de 10 conclui a fase e abre a próxima (a Fase 2 é mais difícil).
 - Cada fase começa do zero (munição, mísseis, vidas). Só a pontuação acumula.
 
+## Mapa: Python -> Godot
+| Python | Godot |
+|---|---|
+| `consts.py` | Resources `.tres` em `data/` (WavePlan, WeaponData, EnemyData) |
+| `shapes.py` | `components/shape_visual` (provisório) -> depois Sprite2D |
+| `events.py` | `core/event_bus` (autoload com signals) |
+| `models.py` | `entities/` (cenas) + `components/` (vida, arma, hurtbox) |
+| `wave.py` | `levels/shooter/wave_manager.gd` |
+| `effects.py` | `effects/` |
+| `hud.py` | `ui/hud` |
+| `game.py` | `levels/shooter/shooter_level.gd` + `core/scene_manager` |
+| game loop | já é do motor (`_process`, `_physics_process`) |
 
 ## Arquitetura em 5 linhas
 1. **Cena = módulo.** Quase toda cena roda sozinha com F6.
@@ -295,24 +66,19 @@ Astronauta (Marte): ver `entities/player_platformer/README.md` (S agacha, Q ganc
 5. **Contrato de fase** (`LevelBase`): toda fase termina com `complete_level()` ou `fail_level()`.
 
 ## Camadas de colisão (já nomeadas em Project Settings)
-1 world | 2 player | 3 enemy | 4 player_projectile | 5 enemy_projectile
+1 world | 2 player | 3 enemy | 4 player_projectile | 5 enemy_projectile | 6 oneway | 7 breakable
 Tiro do jogador: layer 4, mask 3. Tiro inimigo: layer 5, mask 2. Hurtboxes: layer = facção do dono, mask 0.
+Tabela com valores e regras: `docs/ARCHITECTURE.md`, seção 5.
 
 ## Como criar uma fase nova de nave (3 passos)
 1. Duplique `data/waves/level_02_waves.tres` e mude os números.
 2. Crie uma cena herdada de `levels/shooter/shooter_level.tscn` (Scene > New Inherited Scene) e troque o `plan` do WaveManager.
 3. Crie um `LevelData` (.tres) apontando para a cena e acrescente o caminho em `data/campaign.gd`.
 
-## Fase 3 - Marte (em construção por etapas)
-Teste pelo menu: tecla **3**. Detalhes em `levels/platformer/mars/README.md`.
-
-| Etapa | Conteúdo | Estado |
-|---|---|---|
-| 1 | Física de Marte, escalada, câmera/vento, vida 10, reinício | pronta |
-| A | Sobrevivência, gêiseres, 4 monstros, tempestade/golem, gancho, espada, quebráveis |
-| B | Mapa dos 3 pisos, descida, fim com branco, ambientação, canais de som | Boss |
-
-Física: gravidade 3,7 m/s², pulo 2,65x mais alto que na Terra (238 px = 2,65 alturas do herói), 10 pontos de vida.
-
 ## Ordem de leitura sugerida
-`core/` > `data/` > `components/` > `entities/` > `levels/shooter/` > `ui/` > `effects/`
+`docs/` > `core/` > `data/` > `components/` > `entities/` > `world/` > `levels/` > `ui/` > `effects/`
+
+## O que já está adiantado para o futuro
+- Astronauta com lança e laser (`entities/players/platformer`) e fase de teste (`levels/platformer`), fora da campanha.
+- Gancho para chefe em `shooter_level.gd` (`_on_wave_cleared`).
+- Contrato `LevelBase` que aceita qualquer gênero.
