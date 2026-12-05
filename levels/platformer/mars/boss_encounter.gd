@@ -9,7 +9,7 @@ extends Node
 ##  5 ele salta para fora do fundo (sai pelo alto da tela)  ->  6 cai na camada principal diante do herói
 ##  7 tremor forte, herói liberado, BossGolem.activate().
 ## Ao morrer o chefe: MarsLevel.finish_after_boss() (o fim de fase de sempre: clareia e completa).
-## Teste rápido: tecla F12 em build de debug pula direto para o encontro (de qualquer ponto da fase).
+## Teste rápido: F12 (ou 0) em build de debug pula direto para o encontro (atalho em debug/mars_debug.gd).
 
 signal boss_defeated
 
@@ -26,11 +26,6 @@ signal boss_defeated
 var _running: bool = false
 var _boss: BossGolem
 var _flash_rect: ColorRect
-
-
-func _unhandled_input(event: InputEvent) -> void:
-	if OS.has_feature("editor") and event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F12:
-		start()
 
 
 func start() -> void:

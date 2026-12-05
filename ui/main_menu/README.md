@@ -12,5 +12,6 @@ MainMenu (Control)            Full Rect | main_menu.gd
 ```
 - Hover clareia o botão; apertar escurece (feito por código, `modulate`).
 - Atalhos: ENTER/ESPAÇO joga, ESC sai.
+- **Atalhos de teste** (só em build de debug; aparece uma linha de ajuda no canto): `1`/`2`/`3` vão direto para a superfície de Mercúrio/Vênus/Marte; `Shift + 1..9` entra em Marte num ponto da fase; `Shift + 0` entra no chefe de Marte. Detalhes em `debug/README.md`.
 - Para mover/redimensionar um botão, edite `offset_*` dele na cena.
 - Para ligar Créditos/Config a uma nova tela, preencha `_on_credits_pressed` / `_on_config_pressed`.

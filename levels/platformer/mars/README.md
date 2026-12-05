@@ -1,6 +1,6 @@
 # levels/platformer/mars - Fase 3: Marte (Lotes A e B)
 Cena herdada de `mars_base_level.tscn` (base própria de Marte, classe `MarsBaseLevel`; a base de Vênus é outra). Terreno em CAIXA CINZA (retângulos marrons); a artista troca depois.
-1 "tela" = 1920 px. Herói = 90 px de altura. Pulo = 238 px. Entra pela campanha (Marte, depois da viagem `level_03`). Atalhos F1-F11 (`debug/`) só pelo editor.
+1 "tela" = 1920 px. Herói = 90 px de altura. Pulo = 238 px. Entra pela campanha (Marte, depois da viagem `level_03`). Atalhos de teste F1-F12 / 0-9 dentro da fase e 3 / Shift+0-9 no menu principal (`debug/README.md`), só em build de debug.
 
 ## Mapa (coordenadas X em px)
 **PISO 1 (para a direita)** | zona 0-23200 | vento à esquerda (atrás da nave) e à direita (borda)
@@ -52,7 +52,7 @@ Fundo contínuo por profundidade (`Backdrop` = `levels/platformer/mars/backdrop`
 
 ## Chefe final (Golem Vulcânico)
 - `mars_level.gd` (script da raiz): sair da caverna (`Items/Exit`) dispara `BossEncounter.start()`; ao morrer o chefe, `finish_after_boss()` roda o fim de fase de sempre.
-- `boss_encounter.gd` (nó `BossEncounter`): coreografia de entrada (flash, arena, zoom, fundo vira monstro, queda). **F12** (debug) pula direto para o encontro.
+- `boss_encounter.gd` (nó `BossEncounter`): coreografia de entrada (flash, arena, zoom, fundo vira monstro, queda). **F12** ou **0** (debug, em `debug/mars_debug.gd`) pula direto para o encontro.
 - `BossArena` (x local 28100): `Ground` (topo y 950, com `TerrainSkin`), `WallL/R`, `Zone` (FloorZone 4400×1500), `HeroSpawn`, `BossSpawn`.
 - Detalhes, ataques e colisões: `entities/bosses/golem/README.md`.
 

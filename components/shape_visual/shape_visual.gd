@@ -54,7 +54,9 @@ func _draw() -> void:
 	if points.size() < 3:
 		return
 	var fill := Color.WHITE if _flash_left > 0.0 else fill_color
-	draw_colored_polygon(points, fill)
+	# Polígono que cruza a si mesmo não triangula (erro "Invalid polygon data"): desenha só o contorno.
+	if not Geometry2D.triangulate_polygon(points).is_empty():
+		draw_colored_polygon(points, fill)
 	var closed := points.duplicate()
 	closed.append(points[0])
 	draw_polyline(closed, outline_color, outline_width, true)

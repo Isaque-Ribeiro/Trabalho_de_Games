@@ -35,6 +35,13 @@ var _loading_path: String = ""
 var _waiting: Array[Callable] = []
 var _loading_layer: CanvasLayer
 
+## TESTE: ponto onde a fase de plataforma deve começar ao entrar pelos atalhos do menu
+## (lido e zerado por debug/mars_debug.gd). Vazio = começo normal.
+var debug_start_point: String = ""
+## Poder que cada viagem daria (mesma ordem da campanha; ver reward_ability nos LevelData).
+## Fica aqui para o atalho não precisar carregar os outros planetas só para ler isso.
+const DEBUG_REWARDS: Array[StringName] = [&"cannon", &"shield", &"pulse"]
+
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -219,6 +226,23 @@ func _begin_planet(index: int) -> void:
 		else:
 			GameState.mark_seen(intro)
 	_play_cutscene(intro, _load_level.bind(index))
+
+
+## TESTE (atalhos do menu principal): vai direto para a SUPERFÍCIE do planeta `index`, sem lore,
+## viagem nem cutscenes. Dá os poderes dos planetas até ele (só nesta sessão, não salva).
+## `start_point` = nome de um ponto do MarsDebug (ex.: "P_F2_Spiders") ou "boss"; só Marte usa.
+func debug_enter_planet(index: int, start_point: String = "") -> void:
+	if _loading_path != "" or index < 0 or index >= Campaign.count():
+		return
+	GameState.reset_run()
+	GameState.clear_checkpoints()
+	GameState.level_index = index
+	debug_start_point = start_point
+	for i in mini(index + 1, DEBUG_REWARDS.size()):
+		if not GameState.has_ability(DEBUG_REWARDS[i]):
+			GameState.abilities.append(String(DEBUG_REWARDS[i]))
+	_preload_level(index)
+	_when_level_ready(_enter_planet.bind(index))
 
 
 ## Toca uma cutscene e depois executa `then`. Sem id (vazio), executa `then` direto.
