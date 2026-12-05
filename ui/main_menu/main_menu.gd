@@ -38,6 +38,8 @@ func _set_tint(button: TextureButton, color: Color) -> void:
 
 
 func _on_button_up(button: TextureButton) -> void:
+	if not is_instance_valid(button) or not button.is_inside_tree():
+		return          # o clique já trocou de tela (ex.: JOGAR): o botão saiu da árvore
 	var over := button.get_global_rect().has_point(button.get_global_mouse_position())
 	button.modulate = TINT_HOVER if over else Color.WHITE
 

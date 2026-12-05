@@ -894,7 +894,9 @@ func _start_melee(kind: StringName) -> void:
 ## A cada quadro do golpe: acerta cada alvo uma vez (Hurtbox de Vênus/Marte, take_damage de Mercúrio,
 ## cristais de quique). Paredes trincadas de Marte (Hurtbox na camada 7) só quebram com a lança arremessada.
 func _apply_melee_hits() -> void:
-	var targets: Array = _melee.get_overlapping_areas()
+	# Array sem tipo: get_overlapping_areas() devolve Array[Area2D], que recusa os inimigos de Mercúrio (CharacterBody2D).
+	var targets: Array = []
+	targets.append_array(_melee.get_overlapping_areas())
 	targets.append_array(_melee.get_overlapping_bodies())
 	for target in targets:
 		if target == self or target == hurtbox:
