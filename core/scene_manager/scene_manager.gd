@@ -38,8 +38,10 @@ var _loading_layer: CanvasLayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	EventBus.level_completed.connect(_on_level_completed)
-	EventBus.level_failed.connect(_on_level_failed)
+	# Adiado (CONNECT_DEFERRED): as fases costumam avisar de dentro de uma colisão (porta de saída,
+	# cristal, queda), e trocar de cena nesse instante remove corpos no meio do passo de física.
+	EventBus.level_completed.connect(_on_level_completed, CONNECT_DEFERRED)
+	EventBus.level_failed.connect(_on_level_failed, CONNECT_DEFERRED)
 	set_process(false)
 	_check_project.call_deferred()
 
