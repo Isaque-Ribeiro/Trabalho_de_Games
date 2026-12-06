@@ -28,14 +28,23 @@ func start_storm() -> void:
 	var overlays := get_tree().get_first_node_in_group(&"screen_overlays") as ScreenOverlays
 	if overlays != null:
 		overlays.set_storm(true)
-	for child in get_children():
-		if child is Marker2D and golem_scene != null:
-			var golem := golem_scene.instantiate() as Node2D
-			get_tree().current_scene.add_child(golem)
-			golem.global_position = (child as Marker2D).global_position
-			_golems.append(golem)
+	# Adiado: start_storm costuma vir de um ZoneTrigger (body_entered, dentro do passo de física),
+	# e o Godot não deixa pôr Areas novas (as do golem) na árvore nesse instante.
+	_spawn_golems.call_deferred()
 	EventBus.toast_requested.emit("TEMPESTADE DE AREIA! Não fique parado.")
 	storm_started.emit()
+
+
+func _spawn_golems() -> void:
+	if not active or golem_scene == null:
+		return
+	var scene := get_tree().current_scene
+	for child in get_children():
+		if child is Marker2D:
+			var golem := golem_scene.instantiate() as Node2D
+			scene.add_child(golem)
+			golem.global_position = (child as Marker2D).global_position
+			_golems.append(golem)
 
 
 func end_storm() -> void:

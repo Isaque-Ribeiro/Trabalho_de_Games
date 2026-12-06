@@ -105,9 +105,9 @@ func _draw() -> void:
 	var jag := PackedVector2Array()
 	for p in outer:                                             # borda irregular (turbulência)
 		jag.append(p + Vector2(randf_range(-6.0, 6.0), randf_range(-8.0, 8.0)))
-	draw_colored_polygon(jag, Color(0.55, 0.33, 0.16, 0.95))                    # camada escura (borda)
-	draw_colored_polygon(_shrink(outer, 0.72), Color(0.76, 0.52, 0.27, 1.0))    # miolo
-	draw_colored_polygon(_shrink(outer, 0.38), Color(0.96, 0.8, 0.52, 1.0))     # núcleo claro e denso
+	_fill(jag, Color(0.55, 0.33, 0.16, 0.95))                                   # camada escura (borda)
+	_fill(_shrink(outer, 0.72), Color(0.76, 0.52, 0.27, 1.0))                   # miolo
+	_fill(_shrink(outer, 0.38), Color(0.96, 0.8, 0.52, 1.0))                    # núcleo claro e denso
 	for g in _grains:                                           # grãos correndo para a frente
 		var along := fposmod(g.x + _t * 1.6, 1.0)
 		var x := along * _length * _dir
@@ -115,6 +115,14 @@ func _draw() -> void:
 		var bot := lerpf(-mouth_bottom, 0.0, along)
 		var y := lerpf(bot, top, g.y)
 		draw_rect(Rect2(x, y, g.z * _dir, g.z * 0.7), Color(0.98, 0.86, 0.6, 0.85))
+
+
+## Desenha o polígono só se ele for válido. No começo do jato (ponta quase sem altura e comprimento
+## mínimo) a borda irregular pode cruzar a si mesma ou ter pontos repetidos, e o Godot não triangula.
+func _fill(poly: PackedVector2Array, color: Color) -> void:
+	if Geometry2D.triangulate_polygon(poly).is_empty():
+		return
+	draw_colored_polygon(poly, color)
 
 
 ## Encolhe o polígono rumo à sua linha central (camadas internas mais claras).

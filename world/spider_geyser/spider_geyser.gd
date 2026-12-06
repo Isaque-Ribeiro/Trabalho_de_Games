@@ -22,7 +22,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is PlayerPlatformer and not _done:
 		_done = true
-		_spawn_all()
+		_spawn_all.call_deferred()     # adiado: body_entered roda no passo de física (não pode pôr Areas novas aí)
 
 
 func _spawn_all() -> void:

@@ -141,7 +141,7 @@ z_index = 1
 
 [node name="Visual" type="Node2D" parent="Rig/Torso/ChestGlow"]
 script = ExtResource("2_r")
-points = PackedVector2Array(92, -150, 106, -125, 96, -110, 110, -85, 100, -70, 94, -90, 102, -108, 90, -128)
+points = PackedVector2Array(92, -150, 106, -125, 98, -110, 112, -87, 100, -70, 94, -90, 88, -110, 90, -128)
 fill_color = Color(1, 0.55, 0.15, 1)
 outline_color = Color(0.2, 0.11, 0.07, 1)
 outline_width = 5.0

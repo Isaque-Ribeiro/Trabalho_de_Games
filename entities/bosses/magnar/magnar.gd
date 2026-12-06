@@ -370,6 +370,8 @@ func _on_anim_finished() -> void:
 func _check_contact() -> void:
 	if _state == State.DEAD or _state == State.UNDER or _state == State.SINK:
 		return
+	if not _contact.monitoring:                  # ainda emergindo (ou desligada): sem contato
+		return
 	for body in _contact.get_overlapping_bodies():
 		var hero := body as PlayerPlatformer
 		if hero != null:
